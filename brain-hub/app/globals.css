@@ -180,6 +180,25 @@ h2 {
   }
 }
 
+/* CSS-first boot dismiss: runs from first paint, no React hydration required.
+   Keeps the overlay from blocking the page when JS chunks are slow. */
+@keyframes preloader-boot {
+  0%,
+  55% {
+    opacity: 1;
+    visibility: visible;
+  }
+  100% {
+    opacity: 0;
+    visibility: hidden;
+  }
+}
+
+.bh-preloader {
+  pointer-events: none;
+  animation: preloader-boot 1.15s ease forwards;
+}
+
 @keyframes spin-soft {
   to {
     transform: rotate(360deg);
@@ -450,6 +469,11 @@ h2 {
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
+  }
+
+  /* Still auto-dismiss — never leave a stuck overlay when JS is late. */
+  .bh-preloader {
+    animation: preloader-boot 0.28s ease forwards;
   }
 
   .motion-safe\:animate-rise,
