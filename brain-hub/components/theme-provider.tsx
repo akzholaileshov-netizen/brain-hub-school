@@ -29,9 +29,8 @@ function readStoredTheme(): Theme {
   try {
     const stored = window.localStorage.getItem(STORAGE_KEY);
     if (stored === "light" || stored === "dark") return stored;
-    return window.matchMedia("(prefers-color-scheme: dark)").matches
-      ? "dark"
-      : "light";
+    // Default light (white + blue); dark only when the user toggles it.
+    return "light";
   } catch {
     return "light";
   }

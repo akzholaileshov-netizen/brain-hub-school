@@ -11,10 +11,8 @@ type Props = {
 export function IeltsServiceCard({ enrolled, prominent }: Props) {
   return (
     <section
-      className={`rounded-2xl border p-6 ${
-        prominent
-          ? "border-[var(--accent)]/40 bg-[linear-gradient(135deg,color-mix(in_oklab,var(--primary)_12%,var(--card)),var(--card)_55%)]"
-          : "border-[var(--border)] bg-[var(--card)]"
+      className={`rounded-lg border bg-[var(--background)] p-6 ${
+        prominent ? "border-[var(--primary)]" : "border-[var(--border)]"
       }`}
     >
       <p className="text-xs font-semibold uppercase tracking-[0.14em] text-[var(--accent)]">

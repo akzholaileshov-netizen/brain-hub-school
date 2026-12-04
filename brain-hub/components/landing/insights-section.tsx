@@ -72,7 +72,7 @@ export function InsightsSection() {
           <ScrollReveal delayMs={80}>
             <div
               ref={chartRef}
-              className="rounded-2xl border border-[var(--border)] bg-[var(--card)] p-5 shadow-soft sm:p-6"
+              className="rounded-lg border border-[var(--border)] bg-[var(--background)] p-5 sm:p-6"
             >
               <h3 className="font-display text-lg font-semibold text-[var(--foreground)]">
                 {t("anim.chartTitle")}
@@ -144,7 +144,7 @@ export function InsightsSection() {
               {PHOTOS.map((photo) => (
                 <figure
                   key={photo.src}
-                  className="overflow-hidden rounded-2xl border border-[var(--border)] bg-[var(--muted)]"
+                  className="overflow-hidden rounded-lg border border-[var(--border)] bg-[var(--muted)]"
                 >
                   <div className="relative aspect-[16/10] w-full">
                     <Image
@@ -152,7 +152,7 @@ export function InsightsSection() {
                       alt={t(photo.altKey)}
                       fill
                       sizes="(max-width: 640px) 100vw, (max-width: 1024px) 33vw, 420px"
-                      className="object-cover transition-transform duration-500 hover:scale-[1.03]"
+                      className="object-cover"
                     />
                   </div>
                 </figure>

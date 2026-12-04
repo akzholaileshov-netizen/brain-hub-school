@@ -11,8 +11,9 @@ export function SupabaseSetupBanner() {
   if (configured) return null;
 
   return (
-    <div className="relative z-50 border-b border-amber-300/60 bg-amber-50 px-4 py-3 text-center text-sm text-amber-950">
-      <strong className="font-semibold">Баптау қажет:</strong> {SETUP_MESSAGE}
+    <div className="relative z-50 border-b border-[var(--border)] bg-[var(--muted)] px-4 py-3 text-center text-sm text-[var(--foreground-soft)]">
+      <strong className="font-medium text-[var(--foreground)]">Баптау қажет:</strong>{" "}
+      {SETUP_MESSAGE}
     </div>
   );
 }

@@ -32,7 +32,7 @@ export default function RootLayout({
       <head>
         <script
           dangerouslySetInnerHTML={{
-            __html: `(function(){try{window.__BH_PRELOADER_T=Date.now();var r=document.documentElement;var t=localStorage.getItem('bh-theme');if(t!=='light'&&t!=='dark'){t=window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'}r.classList.toggle('dark',t==='dark');r.style.colorScheme=t;var l=localStorage.getItem('bh-locale');if(l==='ru'||l==='kk'){r.lang=l}else{r.lang='kk'}}catch(e){}})();`,
+            __html: `(function(){try{window.__BH_PRELOADER_T=Date.now();var r=document.documentElement;var t=localStorage.getItem('bh-theme');if(t!=='light'&&t!=='dark'){t='light'}r.classList.toggle('dark',t==='dark');r.style.colorScheme=t;var l=localStorage.getItem('bh-locale');if(l==='ru'||l==='kk'){r.lang=l}else{r.lang='kk'}}catch(e){}})();`,
           }}
         />
         <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -41,11 +41,11 @@ export default function RootLayout({
           href="https://fonts.gstatic.com"
           crossOrigin="anonymous"
         />
-        {/* Plus Jakarta Sans + Outfit (Latin). Noto Sans: full Kazakh Cyrillic glyph fallback
+        {/* Plus Jakarta Sans (UI). Noto Sans: Kazakh Cyrillic glyph fallback
             (ә ғ қ ң ө ұ ү һ і). next/font skipped — prior Turbopack instability. */}
         {/* eslint-disable-next-line @next/next/no-page-custom-font */}
         <link
-          href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@400;500;600;700&family=Outfit:wght@600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+          href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
           rel="stylesheet"
         />
       </head>

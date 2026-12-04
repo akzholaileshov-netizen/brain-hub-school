@@ -4,14 +4,14 @@
 @custom-variant dark (&:where(.dark, .dark *));
 
 :root {
-  /* Minimal light: near-white canvas, one blue accent */
+  /* Startup light: pure white canvas, blue as the only accent */
   --background: #ffffff;
-  --foreground: #0f172a;
+  --foreground: #0a0a0a;
   --card: #ffffff;
-  --muted: #f8fafc;
-  --muted-foreground: #64748b;
-  --foreground-soft: #475569;
-  --border: #e2e8f0;
+  --muted: #fafafa;
+  --muted-foreground: #737373;
+  --foreground-soft: #525252;
+  --border: #e5e5e5;
   --primary: #2563eb;
   --primary-hover: #1d4ed8;
   --primary-foreground: #ffffff;
@@ -21,10 +21,9 @@
   --destructive: #dc2626;
   --destructive-foreground: #ffffff;
   --ring: #2563eb;
-  --success: #059669;
-  --warning: #d97706;
-  --shadow-soft: 0 1px 2px rgba(15, 23, 42, 0.04),
-    0 8px 24px rgba(15, 23, 42, 0.04);
+  --success: #16a34a;
+  --warning: #ca8a04;
+  --shadow-soft: none;
 
   --popover: var(--card);
   --popover-foreground: var(--foreground);
@@ -36,29 +35,30 @@
 }
 
 .dark {
-  --background: #0b1220;
-  --foreground: #f8fafc;
-  --card: #111827;
-  --muted: #111827;
-  --muted-foreground: #94a3b8;
-  --foreground-soft: #cbd5e1;
-  --border: #1f2937;
+  /* Clean dark: near-black, thin borders, same blue accent */
+  --background: #09090b;
+  --foreground: #fafafa;
+  --card: #09090b;
+  --muted: #18181b;
+  --muted-foreground: #a1a1aa;
+  --foreground-soft: #d4d4d8;
+  --border: #27272a;
   --primary: #3b82f6;
   --primary-hover: #60a5fa;
-  --primary-foreground: #0b1220;
+  --primary-foreground: #ffffff;
   --accent: #3b82f6;
   --accent-hover: #60a5fa;
-  --accent-foreground: #0b1220;
+  --accent-foreground: #ffffff;
   --destructive: #f87171;
-  --destructive-foreground: #0b1220;
-  --ring: #60a5fa;
-  --success: #34d399;
-  --warning: #fbbf24;
-  --shadow-soft: 0 1px 2px rgba(0, 0, 0, 0.35), 0 8px 24px rgba(0, 0, 0, 0.25);
+  --destructive-foreground: #09090b;
+  --ring: #3b82f6;
+  --success: #4ade80;
+  --warning: #facc15;
+  --shadow-soft: none;
 
   --popover: var(--card);
   --popover-foreground: var(--foreground);
-  --secondary: #1f2937;
+  --secondary: #18181b;
   --secondary-foreground: var(--foreground);
   --input: var(--border);
 
@@ -83,11 +83,10 @@
 }
 
 :root {
-  /* Plus Jakarta / Outfit for Latin; Noto Sans covers Kazakh Cyrillic glyphs */
+  /* One simple sans family; Noto Sans covers Kazakh Cyrillic glyphs */
   --font-body: var(--font-body-loaded, "Plus Jakarta Sans"), "Noto Sans",
     "Segoe UI", sans-serif;
-  --font-display: var(--font-display-loaded, "Outfit"), "Noto Sans", "Segoe UI",
-    sans-serif;
+  --font-display: var(--font-body);
 }
 
 html {
@@ -108,12 +107,12 @@ h5,
 h6,
 .font-display {
   font-family: var(--font-display);
-  font-weight: 700;
-  letter-spacing: -0.025em;
+  font-weight: 600;
+  letter-spacing: -0.03em;
 }
 
 h1 {
-  font-weight: 700;
+  font-weight: 600;
 }
 
 h2 {
@@ -121,7 +120,7 @@ h2 {
 }
 
 .shadow-soft {
-  box-shadow: var(--shadow-soft);
+  box-shadow: none;
 }
 
 /* —— Micro / entrance keyframes —— */
@@ -385,28 +384,24 @@ h2 {
   align-items: center;
   justify-content: center;
   padding: 0.65rem;
-  border-radius: 14px;
-  border: 1px solid color-mix(in srgb, var(--border) 80%, var(--primary) 20%);
-  background: color-mix(in srgb, var(--card) 88%, var(--primary) 12%);
-  box-shadow:
-    inset 0 1px 0 color-mix(in srgb, #fff 35%, transparent),
-    0 8px 20px color-mix(in srgb, var(--foreground) 12%, transparent);
+  border-radius: 8px;
+  border: 1px solid var(--border);
+  background: var(--card);
+  box-shadow: none;
   backface-visibility: hidden;
   -webkit-backface-visibility: hidden;
 }
 
 .dark .bh-cube-face {
-  background: color-mix(in srgb, var(--card) 82%, var(--primary) 18%);
-  box-shadow:
-    inset 0 1px 0 color-mix(in srgb, #fff 8%, transparent),
-    0 10px 24px rgba(0, 0, 0, 0.45);
+  background: var(--muted);
+  box-shadow: none;
 }
 
 .bh-cube-face-label {
   text-align: center;
   font-family: var(--font-display);
   font-size: 0.78rem;
-  font-weight: 700;
+  font-weight: 600;
   line-height: 1.2;
   letter-spacing: -0.02em;
   color: var(--foreground);
@@ -426,11 +421,11 @@ h2 {
 }
 .bh-cube-face-4 {
   transform: rotateX(90deg) translateZ(calc(var(--cube-size) / 2));
-  background: color-mix(in srgb, var(--primary) 22%, var(--card));
+  background: var(--muted);
 }
 .bh-cube-face-5 {
   transform: rotateX(-90deg) translateZ(calc(var(--cube-size) / 2));
-  background: color-mix(in srgb, var(--primary) 16%, var(--card));
+  background: var(--muted);
 }
 
 @keyframes bh-cube-spin {

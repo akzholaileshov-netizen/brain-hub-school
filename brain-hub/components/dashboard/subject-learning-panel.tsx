@@ -89,7 +89,7 @@ export function SubjectLearningPanel({ subject }: Props) {
       )}
 
       <section className="grid gap-5 lg:grid-cols-[1.4fr_1fr]">
-        <div className="overflow-hidden rounded-2xl border border-[var(--border)] bg-black">
+        <div className="overflow-hidden rounded-lg border border-[var(--border)] bg-black">
           {activeVideo ? (
             <LessonVideoPlayer
               key={activeVideo.id}
@@ -103,7 +103,7 @@ export function SubjectLearningPanel({ subject }: Props) {
             </div>
           )}
           {activeVideo && (
-            <div className="flex flex-wrap items-center justify-between gap-3 bg-[var(--card)] px-4 py-3">
+            <div className="flex flex-wrap items-center justify-between gap-3 bg-[var(--background)] px-4 py-3">
               <div>
                 <p className="font-semibold text-[var(--foreground)]">
                   {activeVideo.title}
@@ -131,7 +131,7 @@ export function SubjectLearningPanel({ subject }: Props) {
           )}
         </div>
 
-        <div className="rounded-2xl border border-[var(--border)] bg-[var(--card)] p-4">
+        <div className="rounded-lg border border-[var(--border)] bg-[var(--background)] p-4">
           <h2 className="font-display text-lg font-semibold text-[var(--foreground)]">
             Бейне сабақтар
           </h2>
@@ -244,7 +244,7 @@ function AssessmentCard({
   }
 
   return (
-    <article className="rounded-2xl border border-[var(--border)] bg-[var(--card)] p-5">
+    <article className="rounded-lg border border-[var(--border)] bg-[var(--background)] p-5">
       <div className="flex flex-wrap items-center justify-between gap-2">
         <div>
           <p className="text-xs font-semibold uppercase tracking-[0.12em] text-[var(--accent)]">

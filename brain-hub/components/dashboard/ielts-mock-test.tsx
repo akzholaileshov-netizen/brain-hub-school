@@ -169,7 +169,7 @@ export function IeltsMockTest({
   }
 
   return (
-    <section className="rounded-2xl border border-[var(--border)] bg-[var(--card)] p-5 sm:p-6">
+    <section className="rounded-lg border border-[var(--border)] bg-[var(--background)] p-5 sm:p-6">
       <div className="flex flex-wrap items-start justify-between gap-3">
         <div>
           <h2 className="font-display text-lg font-semibold text-[var(--foreground)]">
@@ -417,7 +417,7 @@ export function IeltsMockTest({
               {result.sectionScores.map((s) => (
                 <li
                   key={s.section}
-                  className="rounded-lg bg-[var(--card)] px-3 py-2 text-sm"
+                  className="rounded-lg bg-[var(--background)] px-3 py-2 text-sm"
                 >
                   <p className="font-medium">
                     {IELTS_MOCK_SECTION_META[s.section].titleKk}

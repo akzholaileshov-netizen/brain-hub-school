@@ -73,11 +73,11 @@ export function Header({
 
   return (
     <>
-      <header className="sticky top-0 z-40 border-b border-[var(--border)] bg-[var(--background)]/90 backdrop-blur-md">
-        <div className="mx-auto flex max-w-6xl items-center justify-between px-4 py-3.5 sm:px-6 lg:px-8">
+      <header className="sticky top-0 z-40 border-b border-[var(--border)] bg-[var(--background)]">
+        <div className="mx-auto flex max-w-6xl items-center justify-between px-4 py-3 sm:px-6 lg:px-8">
           <a
             href="#top"
-            className="inline-flex items-center gap-2 font-display text-lg font-bold tracking-tight text-[var(--foreground)] transition-opacity hover:opacity-80 sm:text-xl"
+            className="inline-flex items-center gap-2 font-display text-lg font-semibold tracking-tight text-[var(--foreground)] transition-opacity hover:opacity-80 sm:text-xl"
           >
             <BrainHubMark className="h-7 w-7" />
             Brain Hub
@@ -128,12 +128,12 @@ export function Header({
         <div className="fixed inset-0 z-50">
           <button
             type="button"
-            className="absolute inset-0 bg-[var(--foreground)]/30 backdrop-blur-[1px]"
+            className="absolute inset-0 bg-black/30"
             aria-label={t("nav.close")}
             onClick={() => setMenuOpen(false)}
           />
           <aside
-            className="absolute inset-y-0 right-0 flex w-full max-w-sm flex-col border-l border-[var(--border)] bg-[var(--background)] shadow-soft"
+            className="absolute inset-y-0 right-0 flex w-full max-w-sm flex-col border-l border-[var(--border)] bg-[var(--background)]"
             role="dialog"
             aria-modal="true"
             aria-label={t("nav.menu")}

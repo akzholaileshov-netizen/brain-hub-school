@@ -155,7 +155,7 @@ export function UniversityDetailPanel({
         <div className="mx-auto max-w-3xl space-y-6">
           {tab === "detail" ? (
             <>
-              <section className="overflow-hidden rounded-xl border border-[var(--border)] bg-[var(--card)] shadow-soft">
+              <section className="overflow-hidden rounded-lg border border-[var(--border)] bg-[var(--background)]">
                 <div className="relative aspect-[16/9] w-full bg-[var(--muted)]">
                   {!photoReady && (
                     <Skeleton className="absolute inset-0 h-full w-full rounded-none" />
@@ -223,7 +223,7 @@ export function UniversityDetailPanel({
                 </div>
               </section>
 
-              <section className="rounded-xl border border-[var(--border)] bg-[var(--card)] p-5 shadow-soft">
+              <section className="rounded-lg border border-[var(--border)] bg-[var(--background)]p-5">
                 <h3 className="font-display text-lg font-semibold text-[var(--foreground)]">
                   {t("uni.programs")}
                 </h3>
@@ -242,7 +242,7 @@ export function UniversityDetailPanel({
                 </ul>
               </section>
 
-              <section className="rounded-xl border border-[var(--border)] bg-[var(--card)] p-5 shadow-soft">
+              <section className="rounded-lg border border-[var(--border)] bg-[var(--background)]p-5">
                 <h3 className="font-display text-lg font-semibold text-[var(--foreground)]">
                   {t("uni.majors")}
                 </h3>
@@ -262,7 +262,7 @@ export function UniversityDetailPanel({
             </>
           ) : (
             <div id="uni-charts" className="space-y-6">
-              <section className="rounded-xl border border-[var(--border)] bg-[var(--card)] p-5 shadow-soft">
+              <section className="rounded-lg border border-[var(--border)] bg-[var(--background)]p-5">
                 <h3 className="font-display text-lg font-semibold text-[var(--foreground)]">
                   {t("uni.barsTitle")}
                 </h3>
@@ -295,7 +295,7 @@ export function UniversityDetailPanel({
                 </div>
               </section>
 
-              <section className="rounded-xl border border-[var(--border)] bg-[var(--card)] p-5 shadow-soft">
+              <section className="rounded-lg border border-[var(--border)] bg-[var(--background)]p-5">
                 <h3 className="font-display text-lg font-semibold text-[var(--foreground)]">
                   {t("uni.radarTitle")}
                 </h3>

@@ -117,10 +117,10 @@ export function IeltsHub({
   return (
     <div className="space-y-8">
       <section
-        className={`rounded-2xl border p-6 sm:p-8 ${
+        className={`rounded-lg border bg-[var(--background)] p-6 sm:p-8 ${
           prominent
-            ? "border-[var(--accent)]/40 bg-[linear-gradient(135deg,color-mix(in_oklab,var(--primary)_12%,var(--card)),var(--card)_55%)]"
-            : "border-[var(--border)] bg-[var(--card)]"
+            ? "border-[var(--primary)]"
+            : "border-[var(--border)]"
         }`}
       >
         <p className="text-xs font-semibold uppercase tracking-[0.14em] text-[var(--accent)]">
@@ -159,7 +159,7 @@ export function IeltsHub({
       )}
 
       {!currentEnrolled && !prominent ? (
-        <div className="rounded-2xl border border-dashed border-[var(--border)] bg-[var(--card)] p-8 text-sm text-[var(--foreground-soft)]">
+        <div className="rounded-lg border border-dashed border-[var(--border)] bg-[var(--background)] p-8 text-sm text-[var(--foreground-soft)]">
           Модульдер, брондау және mock-тест үшін сервиске жазылыңыз.
         </div>
       ) : (
@@ -173,7 +173,7 @@ export function IeltsHub({
                 <a
                   key={mod.id}
                   href={`/dashboard/subjects/${mod.slug}?scope=${prominent ? "track" : "ielts"}`}
-                  className="rounded-2xl border border-[var(--border)] bg-[var(--card)] p-5 transition-transform hover:-translate-y-0.5"
+                  className="rounded-lg border border-[var(--border)] bg-[var(--background)] p-5 transition-colors hover:border-[var(--primary)]"
                 >
                   <h3 className="font-display text-lg font-semibold text-[var(--foreground)]">
                     {mod.name}
@@ -196,7 +196,7 @@ export function IeltsHub({
           <section className="grid gap-5 lg:grid-cols-2">
             <form
               onSubmit={bookSession}
-              className="rounded-2xl border border-[var(--border)] bg-[var(--card)] p-5 space-y-4"
+              className="rounded-lg border border-[var(--border)] bg-[var(--background)] p-5 space-y-4"
             >
               <h2 className="font-display text-lg font-semibold text-[var(--foreground)]">
                 Ментормен сессия брондау
@@ -238,7 +238,7 @@ export function IeltsHub({
               </Button>
             </form>
 
-            <div className="rounded-2xl border border-[var(--border)] bg-[var(--card)] p-5">
+            <div className="rounded-lg border border-[var(--border)] bg-[var(--background)] p-5">
               <h2 className="font-display text-lg font-semibold text-[var(--foreground)]">
                 Алдағы брондаулар
               </h2>

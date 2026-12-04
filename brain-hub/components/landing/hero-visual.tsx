@@ -80,7 +80,7 @@ export function HeroVisual() {
   return (
     <div className="mx-auto flex w-full max-w-md flex-col gap-5 lg:mx-0 lg:justify-self-end">
       {/* —— 2D illustration —— */}
-      <div className="overflow-hidden rounded-2xl border border-[var(--border)] bg-[var(--card)] p-4 shadow-soft sm:p-5">
+      <div className="overflow-hidden rounded-lg border border-[var(--border)] bg-[var(--background)] p-4 sm:p-5">
         <StudySceneSvg label={t("anim.heroVisualAlt")} />
         <p className="mt-3 text-sm leading-snug text-[var(--foreground-soft)]">
           {t("anim.heroVisualCaption")}

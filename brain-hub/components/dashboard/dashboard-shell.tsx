@@ -9,12 +9,12 @@ type Props = {
 export function DashboardShell({ children, title = "Жеке кабинет" }: Props) {
   return (
     <div className="min-h-full bg-[var(--background)] text-[var(--foreground)]">
-      <header className="border-b border-[var(--border)] bg-[var(--card)]/90 backdrop-blur">
-        <div className="mx-auto flex max-w-6xl items-center justify-between gap-3 px-4 py-4 sm:px-6 lg:px-8">
+      <header className="border-b border-[var(--border)] bg-[var(--background)]">
+        <div className="mx-auto flex max-w-6xl items-center justify-between gap-3 px-4 py-3.5 sm:px-6 lg:px-8">
           <div className="flex items-center gap-4">
             <a
               href="/dashboard"
-              className="font-display text-lg font-bold tracking-tight text-[var(--foreground)] sm:text-xl"
+              className="font-display text-lg font-semibold tracking-tight text-[var(--foreground)] sm:text-xl"
             >
               Brain Hub
             </a>

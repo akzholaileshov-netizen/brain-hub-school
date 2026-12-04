@@ -231,7 +231,7 @@ export function QuizSection({
           </div>
         )}
 
-        <div className="mt-8 rounded-xl border border-[var(--border)] bg-[var(--card)] p-5 shadow-soft sm:p-8">
+        <div className="mt-8 rounded-lg border border-[var(--border)] bg-[var(--background)] p-5 sm:p-8">
           {phase === "start" && (
             <div className="motion-safe:animate-rise space-y-5">
               <p className="text-xs font-semibold uppercase tracking-[0.14em] text-[var(--primary)]">
@@ -290,7 +290,7 @@ export function QuizSection({
                       className={`rounded-xl border px-4 py-3.5 text-left text-sm transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--ring)] sm:text-base ${
                         active
                           ? "border-[var(--primary)] bg-[var(--muted)] text-[var(--foreground)]"
-                          : "border-[var(--border)] bg-[var(--card)] text-[var(--foreground)] hover:border-[var(--primary)] hover:bg-[var(--muted)]"
+                          : "border-[var(--border)] bg-[var(--background)] text-[var(--foreground)] hover:border-[var(--primary)] hover:bg-[var(--muted)]"
                       }`}
                     >
                       {option.label}
@@ -464,7 +464,7 @@ export function QuizSection({
                         <Label htmlFor="quiz-ielts">{t("quiz.ieltsBand")}</Label>
                         <select
                           id="quiz-ielts"
-                          className="flex h-11 w-full rounded-md border border-[var(--border)] bg-[var(--card)] px-3 text-sm text-[var(--foreground)] shadow-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--ring)]"
+                          className="flex h-11 w-full rounded-md border border-[var(--border)] bg-[var(--background)] px-3 text-sm text-[var(--foreground)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--ring)]"
                           value={ieltsBand}
                           onChange={(e) =>
                             setIeltsBand(Number(e.target.value))

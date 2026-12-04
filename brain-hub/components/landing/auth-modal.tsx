@@ -152,7 +152,7 @@ export function AuthModal({
             type="button"
             className={`flex-1 rounded-md px-3 py-2 text-sm font-semibold transition-colors ${
               mode === "login"
-                ? "bg-[var(--card)] text-[var(--foreground)] shadow-sm"
+                ? "bg-[var(--background)] text-[var(--foreground)]"
                 : "text-[var(--muted-foreground)]"
             }`}
             onClick={() => switchMode("login")}
@@ -163,7 +163,7 @@ export function AuthModal({
             type="button"
             className={`flex-1 rounded-md px-3 py-2 text-sm font-semibold transition-colors ${
               mode === "register"
-                ? "bg-[var(--card)] text-[var(--foreground)] shadow-sm"
+                ? "bg-[var(--background)] text-[var(--foreground)]"
                 : "text-[var(--muted-foreground)]"
             }`}
             onClick={() => switchMode("register")}

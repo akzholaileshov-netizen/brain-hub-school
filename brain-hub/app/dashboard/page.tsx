@@ -20,7 +20,7 @@ export default async function DashboardPage() {
 
   return (
     <DashboardShell>
-      <section className="rounded-2xl border border-[var(--border)] bg-[var(--card)] p-6 sm:p-8">
+      <section className="rounded-lg border border-[var(--border)] bg-[var(--background)] p-6 sm:p-8">
         <p className="text-xs font-semibold uppercase tracking-[0.14em] text-[var(--accent)]">
           Студент профилі
         </p>
@@ -48,7 +48,7 @@ export default async function DashboardPage() {
       </section>
 
       <section className="mt-6 grid gap-4 sm:grid-cols-2">
-        <div className="rounded-2xl border border-[var(--border)] bg-[var(--card)] p-6">
+        <div className="rounded-lg border border-[var(--border)] bg-[var(--background)] p-6">
           <p className="text-sm text-[var(--muted-foreground)]">Жалпы прогресс</p>
           <p className="mt-2 font-display text-3xl font-semibold text-[var(--foreground)]">
             {progressPct}%
@@ -63,7 +63,7 @@ export default async function DashboardPage() {
             Бейне + үй жұмысы + тест нәтижелерінен есептеледі.
           </p>
         </div>
-        <div className="rounded-2xl border border-[var(--border)] bg-[var(--card)] p-6">
+        <div className="rounded-lg border border-[var(--border)] bg-[var(--background)] p-6">
           <p className="text-sm text-[var(--muted-foreground)]">GPA</p>
           <p className="mt-2 font-display text-3xl font-semibold text-[var(--foreground)]">
             {Number(student.gpa).toFixed(2)}{" "}
@@ -96,7 +96,7 @@ export default async function DashboardPage() {
         </div>
 
         {subjects.length === 0 ? (
-          <div className="mt-6 rounded-2xl border border-dashed border-[var(--border)] bg-[var(--card)] p-8 text-sm text-[var(--muted-foreground)]">
+          <div className="mt-6 rounded-lg border border-dashed border-[var(--border)] bg-[var(--background)] p-8 text-sm text-[var(--muted-foreground)]">
             Пәндер жүктелуде немесе әзірге жоқ.
           </div>
         ) : (
@@ -105,7 +105,7 @@ export default async function DashboardPage() {
               <a
                 key={subject.id}
                 href={`/dashboard/subjects/${subject.slug}`}
-                className="rounded-2xl border border-[var(--border)] bg-[var(--card)] p-5 transition-transform hover:-translate-y-0.5"
+                className="rounded-lg border border-[var(--border)] bg-[var(--background)] p-5 transition-colors hover:border-[var(--primary)]"
               >
                 <h3 className="font-display text-lg font-semibold text-[var(--foreground)]">
                   {subject.name}

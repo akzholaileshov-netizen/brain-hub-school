@@ -4,28 +4,28 @@ import { cva, type VariantProps } from "class-variance-authority";
 import { cn } from "@/lib/utils";
 
 const buttonVariants = cva(
-  "inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-md text-sm font-semibold transition-all duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--ring)] focus-visible:ring-offset-2 focus-visible:ring-offset-[var(--background)] disabled:pointer-events-none disabled:opacity-50 active:scale-[0.97] motion-reduce:active:scale-100",
+  "inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-md text-sm font-medium transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--ring)] focus-visible:ring-offset-2 focus-visible:ring-offset-[var(--background)] disabled:pointer-events-none disabled:opacity-50",
   {
     variants: {
       variant: {
         default:
-          "bg-[var(--primary)] text-[var(--primary-foreground)] shadow-soft hover:-translate-y-0.5 hover:bg-[var(--primary-hover)] hover:shadow-md active:translate-y-0",
+          "bg-[var(--primary)] text-[var(--primary-foreground)] hover:bg-[var(--primary-hover)]",
         secondary:
-          "bg-[var(--card)] text-[var(--foreground)] border border-[var(--border)] shadow-soft hover:-translate-y-0.5 hover:bg-[var(--muted)] active:translate-y-0",
+          "bg-[var(--background)] text-[var(--foreground)] border border-[var(--border)] hover:bg-[var(--muted)]",
         outline:
-          "border border-[var(--border)] bg-[var(--background)] text-[var(--foreground)] hover:-translate-y-0.5 hover:border-[var(--primary)]/40 hover:bg-[var(--muted)] active:translate-y-0",
+          "border border-[var(--border)] bg-[var(--background)] text-[var(--foreground)] hover:bg-[var(--muted)]",
         ghost:
           "text-[var(--foreground-soft)] hover:bg-[var(--muted)] hover:text-[var(--foreground)]",
         accent:
-          "bg-[var(--primary)] text-[var(--primary-foreground)] shadow-soft hover:-translate-y-0.5 hover:bg-[var(--primary-hover)] active:translate-y-0",
+          "bg-[var(--primary)] text-[var(--primary-foreground)] hover:bg-[var(--primary-hover)]",
         destructive:
-          "bg-[var(--destructive)] text-[var(--destructive-foreground)] shadow-soft hover:opacity-90 active:translate-y-px",
+          "bg-[var(--destructive)] text-[var(--destructive-foreground)] hover:opacity-90",
       },
       size: {
-        default: "h-11 px-5 py-2",
+        default: "h-10 px-4 py-2",
         sm: "h-9 rounded-md px-3 text-xs",
-        lg: "h-12 rounded-md px-7 text-base",
-        icon: "h-10 w-10",
+        lg: "h-11 rounded-md px-6 text-sm",
+        icon: "h-9 w-9",
       },
     },
     defaultVariants: {

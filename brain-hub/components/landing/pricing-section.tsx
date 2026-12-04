@@ -24,7 +24,7 @@ export function PricingSection({ onRegister }: PricingSectionProps) {
           </p>
         </div>
 
-        <p className="mt-6 max-w-2xl rounded-xl border border-[var(--border)] bg-[var(--muted)] px-4 py-3 text-sm text-[var(--foreground-soft)]">
+        <p className="mt-6 max-w-2xl rounded-lg border border-[var(--border)] bg-[var(--muted)] px-4 py-3 text-sm text-[var(--foreground-soft)]">
           {locale === "ru" ? meta.disclaimerRu : meta.disclaimerKk}
         </p>
 
@@ -32,9 +32,9 @@ export function PricingSection({ onRegister }: PricingSectionProps) {
           {PRICING_PLANS.map((plan) => (
             <article
               key={plan.id}
-              className={`flex flex-col rounded-xl border bg-[var(--card)] p-6 shadow-soft ${
+              className={`flex flex-col rounded-lg border bg-[var(--background)] p-6 ${
                 plan.highlight
-                  ? "border-[var(--primary)]/50"
+                  ? "border-[var(--primary)]"
                   : "border-[var(--border)]"
               }`}
             >

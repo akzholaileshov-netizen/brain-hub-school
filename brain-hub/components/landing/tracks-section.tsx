@@ -23,7 +23,7 @@ export function TracksSection() {
           {tracks.map((track) => (
             <article
               key={track.id}
-              className="rounded-xl border border-[var(--border)] bg-[var(--card)] p-6 shadow-soft transition-colors hover:border-[var(--primary)]/35"
+              className="rounded-lg border border-[var(--border)] bg-[var(--background)] p-6 transition-colors hover:border-[var(--primary)]"
             >
               <p className="text-xs font-semibold uppercase tracking-[0.12em] text-[var(--primary)]">
                 {track.short}
