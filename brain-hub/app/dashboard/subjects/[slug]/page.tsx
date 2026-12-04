@@ -37,14 +37,6 @@ export default async function SubjectPage({ params, searchParams }: PageProps) {
 
   return (
     <DashboardShell title={detail.name}>
-      <div className="mb-4">
-        <a
-          href={scope === "ielts" ? "/dashboard/ielts" : "/dashboard"}
-          className="text-sm font-medium text-[var(--primary)] hover:underline"
-        >
-          ← Артқа
-        </a>
-      </div>
       <SubjectLearningPanel subject={detail} />
     </DashboardShell>
   );

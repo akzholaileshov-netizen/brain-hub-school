@@ -17,6 +17,7 @@ const kk: Dict = {
   "nav.login": "Кіру",
   "nav.register": "Тіркелу",
   "nav.cabinet": "Кабинет",
+  "nav.back": "Артқа",
   "hero.brand": "Brain Hub",
   "hero.title": "IELTS 7.5+ және грантқа нақты жол",
   "hero.subtitle":
@@ -202,6 +203,7 @@ const ru: Dict = {
   "nav.login": "Войти",
   "nav.register": "Регистрация",
   "nav.cabinet": "Кабинет",
+  "nav.back": "Назад",
   "hero.brand": "Brain Hub",
   "hero.title": "IELTS 7.5+ и понятный путь к гранту",
   "hero.subtitle":

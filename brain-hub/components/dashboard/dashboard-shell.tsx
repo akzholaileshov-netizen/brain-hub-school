@@ -1,3 +1,4 @@
+import { BackButton } from "@/components/dashboard/back-button";
 import { LogoutButton } from "@/components/dashboard/logout-button";
 import { ThemeToggle } from "@/components/theme-toggle";
 
@@ -40,6 +41,9 @@ export function DashboardShell({ children, title = "Жеке кабинет" }: 
         </div>
       </header>
       <main className="mx-auto max-w-6xl px-4 py-8 sm:px-6 sm:py-12 lg:px-8">
+        <div className="mb-6">
+          <BackButton />
+        </div>
         {children}
       </main>
     </div>
