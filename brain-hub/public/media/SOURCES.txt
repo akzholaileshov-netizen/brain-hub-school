@@ -2,6 +2,6 @@
 # campus-nu.webp — File:Nazarbayev University 2.jpg
 # campus-mit.webp — File:MIT from Harvard Bridge (4713031548).jpg
 # campus-cambridge.webp — File:Kings College Cambridge Chapel from the river.jpg
-# hero-study.webp — File:University_life.jpg
-#   https://commons.wikimedia.org/wiki/File:University_life.jpg
+# hero-study-v2.webp — File:Discussing_Wikipedia_in_a_Library.jpg
+#   https://commons.wikimedia.org/wiki/File:Discussing_Wikipedia_in_a_Library.jpg
 #   License: CC BY-SA 4.0

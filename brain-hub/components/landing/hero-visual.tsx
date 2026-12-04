@@ -12,12 +12,12 @@ import { getTracks } from "@/lib/i18n/localize";
 
 /**
  * Hero photo — Wikimedia Commons (reusable):
- * File:University_life.jpg
- * https://commons.wikimedia.org/wiki/File:University_life.jpg
+ * File:Discussing_Wikipedia_in_a_Library.jpg
+ * https://commons.wikimedia.org/wiki/File:Discussing_Wikipedia_in_a_Library.jpg
  * License: CC BY-SA 4.0
- * Local optimized copy: /public/media/hero-study.webp
+ * Local optimized copy: /public/media/hero-study-v2.webp
  */
-const HERO_STUDY_PHOTO = "/media/hero-study.webp";
+const HERO_STUDY_PHOTO = "/media/hero-study-v2.webp";
 
 /** Hero art: real study photo + self-animating CSS 3D track cube. */
 export function HeroVisual() {

@@ -26,7 +26,7 @@ const kk: Dict = {
   "hero.ctaConsult": "Тегін консультация",
   "anim.loading": "Жүктелуде…",
   "anim.heroVisualAlt":
-    "Студент ноутбукпен оқып отыр — Wikimedia Commons фотосуреті",
+    "Екі адам кітапханада ноутбукпен бірге оқып отыр — Wikimedia Commons фотосуреті",
   "anim.heroVisualCaption": "Жеке дайындық — IELTS пен грантқа бір жол.",
   "anim.heroCubeAlt": "Бағыттар көрсетілген айналып тұрған 3D куб",
   "anim.heroCubeCaption": "Дайындық бағыттары",
@@ -212,7 +212,7 @@ const ru: Dict = {
   "hero.ctaConsult": "Бесплатная консультация",
   "anim.loading": "Загрузка…",
   "anim.heroVisualAlt":
-    "Студент за ноутбуком — фотография Wikimedia Commons",
+    "Двое в библиотеке занимаются за ноутбуком — фотография Wikimedia Commons",
   "anim.heroVisualCaption": "Личная подготовка — один путь к IELTS и гранту.",
   "anim.heroCubeAlt": "Вращающийся 3D-куб с направлениями подготовки",
   "anim.heroCubeCaption": "Направления подготовки",
