@@ -30,7 +30,7 @@ export function ContactFooter({ onNavigate }: ContactFooterProps) {
   return (
     <footer
       id="contact"
-      className="scroll-mt-24 border-t border-[var(--border)] bg-[var(--background)]"
+      className="bh-wash-teal scroll-mt-24 border-t border-[var(--border)]"
     >
       <div className="mx-auto max-w-6xl px-4 py-16 sm:px-6 sm:py-20 lg:px-8">
         <ScrollReveal>
@@ -91,7 +91,7 @@ export function ContactFooter({ onNavigate }: ContactFooterProps) {
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label="Instagram"
-                className="inline-flex h-10 w-10 items-center justify-center rounded-lg border border-[var(--border)] text-[var(--foreground-soft)] transition-colors hover:border-[var(--primary)]/40 hover:text-[var(--primary)]"
+                className="bh-chip-5 inline-flex h-10 w-10 items-center justify-center rounded-lg border transition-opacity hover:opacity-85"
               >
                 <MessageCircle className="h-4 w-4" />
               </a>
@@ -100,7 +100,7 @@ export function ContactFooter({ onNavigate }: ContactFooterProps) {
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label="Telegram"
-                className="inline-flex h-10 w-10 items-center justify-center rounded-lg border border-[var(--border)] text-[var(--foreground-soft)] transition-colors hover:border-[var(--primary)]/40 hover:text-[var(--primary)]"
+                className="bh-chip-1 inline-flex h-10 w-10 items-center justify-center rounded-lg border transition-opacity hover:opacity-85"
               >
                 <Send className="h-4 w-4" />
               </a>
@@ -109,7 +109,7 @@ export function ContactFooter({ onNavigate }: ContactFooterProps) {
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label="TikTok"
-                className="inline-flex h-10 w-10 items-center justify-center rounded-lg border border-[var(--border)] text-[var(--foreground-soft)] transition-colors hover:border-[var(--primary)]/40 hover:text-[var(--primary)]"
+                className="bh-chip-6 inline-flex h-10 w-10 items-center justify-center rounded-lg border transition-opacity hover:opacity-85"
               >
                 <Music2 className="h-4 w-4" />
               </a>

@@ -20,7 +20,7 @@ export default async function DashboardPage() {
 
   return (
     <DashboardShell>
-      <section className="rounded-lg border border-[var(--border)] bg-[var(--background)] p-6 sm:p-8">
+      <section className="bh-wash-blue rounded-lg border border-[var(--border)] p-6 sm:p-8">
         <p className="text-xs font-semibold uppercase tracking-[0.14em] text-[var(--accent)]">
           Студент профилі
         </p>
@@ -53,7 +53,7 @@ export default async function DashboardPage() {
           <p className="mt-2 font-display text-3xl font-semibold text-[var(--foreground)]">
             {progressPct}%
           </p>
-          <div className="mt-4 h-2 overflow-hidden rounded-full bg-[var(--muted)]">
+          <div className="mt-4 h-2 overflow-hidden rounded-full bg-[var(--wash-blue)]">
             <div
               className="h-full rounded-full bg-[var(--primary)]"
               style={{ width: `${progressPct}%` }}
@@ -63,7 +63,7 @@ export default async function DashboardPage() {
             Бейне + үй жұмысы + тест нәтижелерінен есептеледі.
           </p>
         </div>
-        <div className="rounded-lg border border-[var(--border)] bg-[var(--background)] p-6">
+        <div className="bh-wash-sand rounded-lg border border-[var(--border)] p-6">
           <p className="text-sm text-[var(--muted-foreground)]">GPA</p>
           <p className="mt-2 font-display text-3xl font-semibold text-[var(--foreground)]">
             {Number(student.gpa).toFixed(2)}{" "}

@@ -4,7 +4,7 @@
 @custom-variant dark (&:where(.dark, .dark *));
 
 :root {
-  /* Startup light: pure white canvas, blue as the only accent */
+  /* Startup light: white canvas, blue main accent, soft supporting washes */
   --background: #ffffff;
   --foreground: #0a0a0a;
   --card: #ffffff;
@@ -25,6 +25,24 @@
   --warning: #ca8a04;
   --shadow-soft: none;
 
+  /* Soft section washes + chip accents (flat, no gradients) */
+  --wash-blue: #e8f1ff;
+  --wash-sand: #f3eee4;
+  --wash-teal: #e6f5f2;
+  --chip-1: #dbeafe;
+  --chip-1-fg: #1e40af;
+  --chip-2: #d1fae5;
+  --chip-2-fg: #065f46;
+  --chip-3: #fef3c7;
+  --chip-3-fg: #92400e;
+  --chip-4: #e0e7ff;
+  --chip-4-fg: #3730a3;
+  --chip-5: #fce7f3;
+  --chip-5-fg: #9d174d;
+  --chip-6: #ccfbf1;
+  --chip-6-fg: #0f766e;
+  --frame-accent: #60a5fa;
+
   --popover: var(--card);
   --popover-foreground: var(--foreground);
   --secondary: var(--muted);
@@ -35,7 +53,7 @@
 }
 
 .dark {
-  /* Clean dark: near-black, thin borders, same blue accent */
+  /* Clean dark: near-black, thin borders, blue accent + muted washes */
   --background: #09090b;
   --foreground: #fafafa;
   --card: #09090b;
@@ -55,6 +73,23 @@
   --success: #4ade80;
   --warning: #facc15;
   --shadow-soft: none;
+
+  --wash-blue: #0f1a2e;
+  --wash-sand: #1c1914;
+  --wash-teal: #0f1c1a;
+  --chip-1: #1e3a5f;
+  --chip-1-fg: #93c5fd;
+  --chip-2: #14532d;
+  --chip-2-fg: #86efac;
+  --chip-3: #78350f;
+  --chip-3-fg: #fcd34d;
+  --chip-4: #312e81;
+  --chip-4-fg: #c7d2fe;
+  --chip-5: #831843;
+  --chip-5-fg: #f9a8d4;
+  --chip-6: #134e4a;
+  --chip-6-fg: #5eead4;
+  --frame-accent: #1d4ed8;
 
   --popover: var(--card);
   --popover-foreground: var(--foreground);
@@ -307,6 +342,59 @@ h2 {
 
 .bh-marquee:hover .bh-marquee-track {
   animation-play-state: paused;
+}
+
+.bh-wash-blue {
+  background: var(--wash-blue);
+}
+
+.bh-wash-sand {
+  background: var(--wash-sand);
+}
+
+.bh-wash-teal {
+  background: var(--wash-teal);
+}
+
+.bh-chip-1 {
+  background: var(--chip-1);
+  color: var(--chip-1-fg);
+  border-color: color-mix(in srgb, var(--chip-1-fg) 18%, transparent);
+}
+.bh-chip-2 {
+  background: var(--chip-2);
+  color: var(--chip-2-fg);
+  border-color: color-mix(in srgb, var(--chip-2-fg) 18%, transparent);
+}
+.bh-chip-3 {
+  background: var(--chip-3);
+  color: var(--chip-3-fg);
+  border-color: color-mix(in srgb, var(--chip-3-fg) 18%, transparent);
+}
+.bh-chip-4 {
+  background: var(--chip-4);
+  color: var(--chip-4-fg);
+  border-color: color-mix(in srgb, var(--chip-4-fg) 18%, transparent);
+}
+.bh-chip-5 {
+  background: var(--chip-5);
+  color: var(--chip-5-fg);
+  border-color: color-mix(in srgb, var(--chip-5-fg) 18%, transparent);
+}
+.bh-chip-6 {
+  background: var(--chip-6);
+  color: var(--chip-6-fg);
+  border-color: color-mix(in srgb, var(--chip-6-fg) 18%, transparent);
+}
+
+.bh-hero-frame {
+  border-color: var(--frame-accent);
+  box-shadow: 0 0 0 1px color-mix(in srgb, var(--primary) 12%, transparent);
+}
+
+.bh-hero-caption {
+  background: var(--wash-blue);
+  border-color: color-mix(in srgb, var(--frame-accent) 55%, var(--border));
 }
 
 .bh-bar-fill {

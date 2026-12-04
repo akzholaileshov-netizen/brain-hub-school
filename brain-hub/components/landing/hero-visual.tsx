@@ -90,7 +90,7 @@ export function HeroVisual() {
   return (
     <div className="mx-auto flex w-full max-w-md flex-col gap-5 lg:mx-0 lg:justify-self-end">
       {/* —— Real study photograph —— */}
-      <figure className="overflow-hidden rounded-lg border border-[var(--border)] bg-[var(--background)]">
+      <figure className="bh-hero-frame overflow-hidden rounded-lg border-2 bg-[var(--background)]">
         <div className="relative aspect-[4/3] w-full">
           <Image
             src={HERO_STUDY_PHOTO}
@@ -101,7 +101,7 @@ export function HeroVisual() {
             className="object-cover object-[center_20%]"
           />
         </div>
-        <figcaption className="border-t border-[var(--border)] px-4 py-3 text-sm leading-snug text-[var(--foreground-soft)] sm:px-5">
+        <figcaption className="bh-hero-caption border-t px-4 py-3 text-sm leading-snug text-[var(--foreground-soft)] sm:px-5">
           {t("anim.heroVisualCaption")}
         </figcaption>
       </figure>
