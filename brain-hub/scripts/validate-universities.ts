@@ -43,6 +43,20 @@ for (const u of UNIVERSITIES) {
   }
   if (u.minGpa < 0 || u.minGpa > 4) fail(`${u.id}: minGpa out of range`);
   if (u.minIelts < 0 || u.minIelts > 9) fail(`${u.id}: minIelts out of range`);
+  if (u.thresholdKind == null) {
+    if (u.thresholdScore != null || u.thresholdMax != null) {
+      fail(`${u.id}: threshold fields set without kind`);
+    }
+  } else {
+    if (u.thresholdMax == null || u.thresholdMax <= 0) {
+      fail(`${u.id}: thresholdMax required when kind is set`);
+    }
+    if (u.thresholdScore != null) {
+      if (u.thresholdScore < 0 || u.thresholdScore > u.thresholdMax) {
+        fail(`${u.id}: thresholdScore out of range`);
+      }
+    }
+  }
   if (!u.notesKk.trim()) fail(`${u.id}: empty notesKk`);
   if (!u.photoUrl.startsWith("https://")) fail(`${u.id}: photoUrl must be https`);
   if (!u.photoUrl.includes("wikimedia.org")) {

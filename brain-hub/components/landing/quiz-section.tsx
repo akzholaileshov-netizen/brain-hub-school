@@ -633,7 +633,10 @@ function UniversityList({
                     {item.whyKk}
                   </p>
                   <p className="mt-2 text-xs text-[var(--muted-foreground)]">
-                    {item.gpaHintKk} · {item.ieltsHintKk}
+                    {item.thresholdHintKk} · {item.gpaHintKk}
+                  </p>
+                  <p className="mt-1 text-xs text-[var(--muted-foreground)]">
+                    {item.ieltsHintKk}
                   </p>
                   <p className="mt-1 text-xs text-[var(--muted-foreground)]">
                     {relatedLabel(

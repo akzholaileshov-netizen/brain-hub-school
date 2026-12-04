@@ -16,9 +16,10 @@ import {
   buildRelatedMajorLabels,
   computeUniChartMetrics,
 } from "@/lib/university-detail";
-import type {
-  StudentAcademicProfile,
-  UniversityMatch,
+import {
+  formatThresholdScore,
+  type StudentAcademicProfile,
+  type UniversityMatch,
 } from "@/lib/universities";
 
 type UniversityDetailPanelProps = {
@@ -192,10 +193,21 @@ export function UniversityDetailPanel({
                 </div>
               </section>
 
-              <section className="grid gap-3 sm:grid-cols-2">
+              <section className="grid gap-3 sm:grid-cols-3">
                 <div className="rounded-xl border border-[var(--border)] bg-[var(--muted)]/40 p-4">
                   <p className="text-xs font-semibold text-[var(--muted-foreground)]">
-                    {t("uni.typicalGpa")}
+                    {t("uni.threshold")}
+                  </p>
+                  <p className="mt-1 font-display text-xl font-semibold text-[var(--foreground)]">
+                    {formatThresholdScore(uni, locale) ?? t("uni.thresholdNone")}
+                  </p>
+                  <p className="mt-1 text-xs text-[var(--muted-foreground)]">
+                    {t("uni.thresholdHint")}
+                  </p>
+                </div>
+                <div className="rounded-xl border border-[var(--border)] bg-[var(--muted)]/40 p-4">
+                  <p className="text-xs font-semibold text-[var(--muted-foreground)]">
+                    {t("uni.minGpa")}
                   </p>
                   <p className="mt-1 font-display text-xl font-semibold text-[var(--foreground)]">
                     {uni.minGpa.toFixed(2)}+
@@ -252,7 +264,8 @@ export function UniversityDetailPanel({
                   ))}
                 </ul>
                 <p className="mt-4 text-xs text-[var(--muted-foreground)]">
-                  {match.gpaHintKk} · {match.ieltsHintKk}
+                  {match.thresholdHintKk} · {match.gpaHintKk} ·{" "}
+                  {match.ieltsHintKk}
                 </p>
               </section>
 

@@ -31,6 +31,9 @@ export const UNIVERSITY_REGIONS: UniversityRegion[] = [
   "world",
 ];
 
+/** Admission threshold scale used in the catalog (illustrative, not an official ranking). */
+export type ThresholdKind = "unt" | "ege" | "sat" | "ib";
+
 export type University = {
   id: string;
   nameKk: string;
@@ -39,7 +42,16 @@ export type University = {
   kind: UniversityRegion;
   tracks: TrackId[];
   professions: string[];
+  /** Catalog minimum competitive GPA (0–4). */
   minGpa: number;
+  /**
+   * Catalog шекті балл (threshold) system:
+   * unt=ҰБТ/140, ege=ЕГЭ 3 пән/310, sat=SAT/1600, ib=IB/45.
+   * null score = own contest / not published in this catalog.
+   */
+  thresholdKind: ThresholdKind | null;
+  thresholdScore: number | null;
+  thresholdMax: number | null;
   ieltsRequired: boolean;
   minIelts: number;
   notesKk: string;
@@ -79,7 +91,10 @@ export const UNIVERSITIES: University[] = [
       "mechanical-engineer",
       "data-analyst",
     ],
-    minGpa: 3.7,
+    minGpa: 3.70,
+    thresholdKind: "unt",
+    thresholdScore: null,
+    thresholdMax: 140,
     ieltsRequired: true,
     minIelts: 6.5,
     notesKk: "Ағылшын тілді зерттеу университеті; foundation бағдарламасы бар.",
@@ -100,7 +115,10 @@ export const UNIVERSITIES: University[] = [
       "data-analyst",
       "cybersecurity",
     ],
-    minGpa: 3.4,
+    minGpa: 3.40,
+    thresholdKind: "unt",
+    thresholdScore: 118,
+    thresholdMax: 140,
     ieltsRequired: true,
     minIelts: 5.5,
     notesKk:
@@ -117,7 +135,10 @@ export const UNIVERSITIES: University[] = [
     kind: "kz",
     tracks: ["bio-him", "fiz-mat", "geo-mat", "law", "vip-ielts", "info-mat"],
     professions: ["doctor", "physicist", "ecologist", "lawyer", "translator"],
-    minGpa: 3.2,
+    minGpa: 3.20,
+    thresholdKind: "unt",
+    thresholdScore: 108,
+    thresholdMax: 140,
     ieltsRequired: false,
     minIelts: 0,
     notesKk:
@@ -139,7 +160,10 @@ export const UNIVERSITIES: University[] = [
       "geologist",
       "electrical-engineer",
     ],
-    minGpa: 3.1,
+    minGpa: 3.10,
+    thresholdKind: "unt",
+    thresholdScore: 102,
+    thresholdMax: 140,
     ieltsRequired: false,
     minIelts: 0,
     notesKk: "Инженерия мен жер ғылымдары бойынша классикалық таңдау.",
@@ -155,7 +179,10 @@ export const UNIVERSITIES: University[] = [
     kind: "kz",
     tracks: ["law", "vip-ielts"],
     professions: ["lawyer", "prosecutor", "public-admin", "diplomat"],
-    minGpa: 3.0,
+    minGpa: 3.00,
+    thresholdKind: "unt",
+    thresholdScore: 110,
+    thresholdMax: 140,
     ieltsRequired: false,
     minIelts: 5.0,
     notesKk: "Құқық және мемлекеттік басқару бойынша беделді мектеп.",
@@ -173,7 +200,10 @@ export const UNIVERSITIES: University[] = [
     kind: "cis",
     tracks: ["fiz-mat", "bio-him", "geo-mat", "law", "info-mat"],
     professions: ["physicist", "doctor", "lawyer", "historian", "programmer"],
-    minGpa: 3.6,
+    minGpa: 3.60,
+    thresholdKind: "ege",
+    thresholdScore: 290,
+    thresholdMax: 310,
     ieltsRequired: false,
     minIelts: 0,
     notesKk:
@@ -190,7 +220,10 @@ export const UNIVERSITIES: University[] = [
     kind: "cis",
     tracks: ["law", "vip-ielts", "bio-him", "geo-mat", "fiz-mat"],
     professions: ["lawyer", "diplomat", "translator", "historian", "ecologist"],
-    minGpa: 3.5,
+    minGpa: 3.50,
+    thresholdKind: "ege",
+    thresholdScore: 280,
+    thresholdMax: 310,
     ieltsRequired: false,
     minIelts: 0,
     notesKk: "Гуманитарлық және халықаралық бағдарламалар күшті.",
@@ -212,7 +245,10 @@ export const UNIVERSITIES: University[] = [
       "electrical-engineer",
       "programmer",
     ],
-    minGpa: 3.7,
+    minGpa: 3.75,
+    thresholdKind: "ege",
+    thresholdScore: 300,
+    thresholdMax: 310,
     ieltsRequired: false,
     minIelts: 0,
     notesKk: "Физика, математика және IT үшін СНГ-дағы ең күшті мектептердің бірі.",
@@ -233,7 +269,10 @@ export const UNIVERSITIES: University[] = [
       "programmer",
       "public-admin",
     ],
-    minGpa: 3.4,
+    minGpa: 3.40,
+    thresholdKind: "ege",
+    thresholdScore: 275,
+    thresholdMax: 310,
     ieltsRequired: false,
     minIelts: 5.5,
     notesKk: "Экономика, деректер және әлеуметтік ғылымдарға бағытталған.",
@@ -255,7 +294,10 @@ export const UNIVERSITIES: University[] = [
       "cybersecurity",
       "ux-designer",
     ],
-    minGpa: 3.3,
+    minGpa: 3.30,
+    thresholdKind: "ege",
+    thresholdScore: 270,
+    thresholdMax: 310,
     ieltsRequired: false,
     minIelts: 5.0,
     notesKk: "IT, кибернетика және қолданбалы информатика бойынша беделді.",
@@ -278,7 +320,10 @@ export const UNIVERSITIES: University[] = [
       "data-analyst",
       "electrical-engineer",
     ],
-    minGpa: 3.9,
+    minGpa: 3.90,
+    thresholdKind: "sat",
+    thresholdScore: 1520,
+    thresholdMax: 1600,
     ieltsRequired: true,
     minIelts: 7.0,
     notesKk: "Инженерия мен ЖИ бойынша әлемдік көшбасшы.",
@@ -299,7 +344,10 @@ export const UNIVERSITIES: University[] = [
       "ux-designer",
       "biotechnologist",
     ],
-    minGpa: 3.9,
+    minGpa: 3.90,
+    thresholdKind: "sat",
+    thresholdScore: 1500,
+    thresholdMax: 1600,
     ieltsRequired: true,
     minIelts: 7.0,
     notesKk: "Стартап мәдениеті мен зерттеу күшті.",
@@ -320,7 +368,10 @@ export const UNIVERSITIES: University[] = [
       "ecologist",
       "electrical-engineer",
     ],
-    minGpa: 3.8,
+    minGpa: 3.80,
+    thresholdKind: "sat",
+    thresholdScore: 1410,
+    thresholdMax: 1600,
     ieltsRequired: true,
     minIelts: 7.0,
     notesKk: "Зерттеу, инновация және әлеуметтік ғылымдар теңгерімі.",
@@ -336,7 +387,10 @@ export const UNIVERSITIES: University[] = [
     kind: "america",
     tracks: ["info-mat", "bio-him", "vip-ielts", "fiz-mat"],
     professions: ["ai-engineer", "doctor", "data-analyst", "programmer"],
-    minGpa: 3.6,
+    minGpa: 3.60,
+    thresholdKind: "sat",
+    thresholdScore: 1330,
+    thresholdMax: 1600,
     ieltsRequired: true,
     minIelts: 6.5,
     notesKk: "Кең мамандық таңдауы және тұрақты студенттік орта.",
@@ -352,7 +406,10 @@ export const UNIVERSITIES: University[] = [
     kind: "america",
     tracks: ["bio-him", "fiz-mat", "vip-ielts", "law"],
     professions: ["doctor", "biotechnologist", "lawyer", "physicist"],
-    minGpa: 3.5,
+    minGpa: 3.50,
+    thresholdKind: "sat",
+    thresholdScore: 1280,
+    thresholdMax: 1600,
     ieltsRequired: true,
     minIelts: 6.5,
     notesKk: "Медицина мен ғылымда Канада элитасы.",
@@ -371,7 +428,10 @@ export const UNIVERSITIES: University[] = [
     kind: "europe",
     tracks: ["info-mat", "fiz-mat", "law", "bio-him", "vip-ielts"],
     professions: ["physicist", "lawyer", "doctor", "diplomat"],
-    minGpa: 3.8,
+    minGpa: 3.80,
+    thresholdKind: "ib",
+    thresholdScore: 40,
+    thresholdMax: 45,
     ieltsRequired: true,
     minIelts: 7.5,
     notesKk: "Академиялық дәстүр және күшті ғылыми мектеп.",
@@ -387,7 +447,10 @@ export const UNIVERSITIES: University[] = [
     kind: "europe",
     tracks: ["law", "vip-ielts", "bio-him", "geo-mat"],
     professions: ["lawyer", "diplomat", "historian", "translator"],
-    minGpa: 3.8,
+    minGpa: 3.80,
+    thresholdKind: "ib",
+    thresholdScore: 39,
+    thresholdMax: 45,
     ieltsRequired: true,
     minIelts: 7.5,
     notesKk: "Құқық, гуманитарлық және халықаралық бағдарламалар күшті.",
@@ -408,7 +471,10 @@ export const UNIVERSITIES: University[] = [
       "ai-engineer",
       "architect",
     ],
-    minGpa: 3.7,
+    minGpa: 3.70,
+    thresholdKind: "ib",
+    thresholdScore: 38,
+    thresholdMax: 45,
     ieltsRequired: true,
     minIelts: 7.0,
     notesKk: "Инженерия мен нақты ғылымдарда Еуропа көшбасшысы.",
@@ -430,7 +496,10 @@ export const UNIVERSITIES: University[] = [
       "ai-engineer",
       "architect",
     ],
-    minGpa: 3.5,
+    minGpa: 3.50,
+    thresholdKind: "ib",
+    thresholdScore: 36,
+    thresholdMax: 45,
     ieltsRequired: true,
     minIelts: 6.5,
     notesKk: "Инженерияда практикалық және зерттеу тереңдігі.",
@@ -451,7 +520,10 @@ export const UNIVERSITIES: University[] = [
       "mechanical-engineer",
       "electrical-engineer",
     ],
-    minGpa: 3.4,
+    minGpa: 3.40,
+    thresholdKind: "ib",
+    thresholdScore: 36,
+    thresholdMax: 45,
     ieltsRequired: true,
     minIelts: 6.5,
     notesKk: "Құрылыс, архитектура және инженерияда Еуропа көшбасшысы.",
@@ -474,7 +546,10 @@ export const UNIVERSITIES: University[] = [
       "ecologist",
       "intl-relations",
     ],
-    minGpa: 3.6,
+    minGpa: 3.60,
+    thresholdKind: "sat",
+    thresholdScore: 1450,
+    thresholdMax: 1600,
     ieltsRequired: true,
     minIelts: 6.5,
     notesKk: "Азиядағы күшті зерттеу және халықаралық орта.",
@@ -496,7 +571,10 @@ export const UNIVERSITIES: University[] = [
       "ai-engineer",
       "doctor",
     ],
-    minGpa: 3.7,
+    minGpa: 3.70,
+    thresholdKind: "ib",
+    thresholdScore: 38,
+    thresholdMax: 45,
     ieltsRequired: true,
     minIelts: 6.5,
     notesKk: "Азия элитасы: зерттеу және инженерия.",
@@ -512,7 +590,10 @@ export const UNIVERSITIES: University[] = [
     kind: "world",
     tracks: ["bio-him", "geo-mat", "vip-ielts", "law"],
     professions: ["doctor", "ecologist", "lawyer", "translator"],
-    minGpa: 3.4,
+    minGpa: 3.40,
+    thresholdKind: "sat",
+    thresholdScore: 1280,
+    thresholdMax: 1600,
     ieltsRequired: true,
     minIelts: 6.5,
     notesKk: "Медицина, экология және халықаралық бағдарламалар.",
@@ -533,7 +614,10 @@ export const UNIVERSITIES: University[] = [
       "programmer",
       "mechanical-engineer",
     ],
-    minGpa: 3.5,
+    minGpa: 3.50,
+    thresholdKind: "sat",
+    thresholdScore: 1400,
+    thresholdMax: 1600,
     ieltsRequired: true,
     minIelts: 6.0,
     notesKk: "Технология мен инновация үшін қарқынды орта.",
@@ -554,7 +638,10 @@ export const UNIVERSITIES: University[] = [
       "lawyer",
       "data-analyst",
     ],
-    minGpa: 3.5,
+    minGpa: 3.50,
+    thresholdKind: "sat",
+    thresholdScore: 1350,
+    thresholdMax: 1600,
     ieltsRequired: true,
     minIelts: 6.5,
     notesKk: "Азия мен Батыс арасындағы халықаралық көпір.",
@@ -571,6 +658,8 @@ export type UniversityMatch = {
   whyKk: string;
   relatedProfessionKk: string;
   relatedTrackKk: string;
+  /** Catalog шекті балл line, e.g. "ҰБТ 118/140". */
+  thresholdHintKk: string;
   gpaHintKk: string;
   ieltsHintKk: string;
 };
@@ -710,7 +799,9 @@ function scoreOne(
     ),
     relatedProfessionKk: tp.relatedProfessionKk,
     relatedTrackKk: tp.relatedTrackKk,
-    gpaHintKk: `Типтік GPA: ${uni.minGpa.toFixed(2)}+ (сіздің: ${profile.gpa.toFixed(2)})`,
+    thresholdHintKk:
+      formatThresholdScore(uni, "kk") ?? "Шекті балл: каталогта жоқ",
+    gpaHintKk: `Минималды GPA: ${uni.minGpa.toFixed(2)}+ (сіздің: ${profile.gpa.toFixed(2)})`,
     ieltsHintKk: ielts.noteKk,
   };
 }
@@ -734,6 +825,44 @@ function rankRegion(
     ...row,
     matchPercent: Math.round((row.score / max) * 100),
   }));
+}
+
+
+const THRESHOLD_LABEL_KK: Record<ThresholdKind, string> = {
+  unt: "ҰБТ",
+  ege: "ЕГЭ",
+  sat: "SAT",
+  ib: "IB",
+};
+
+const THRESHOLD_LABEL_RU: Record<ThresholdKind, string> = {
+  unt: "ЕНТ",
+  ege: "ЕГЭ",
+  sat: "SAT",
+  ib: "IB",
+};
+
+export function thresholdSystemLabel(
+  kind: ThresholdKind | null,
+  locale: "kk" | "ru" = "kk",
+): string | null {
+  if (!kind) return null;
+  return locale === "ru" ? THRESHOLD_LABEL_RU[kind] : THRESHOLD_LABEL_KK[kind];
+}
+
+/** Human-readable catalog threshold, e.g. "ҰБТ 118/140" or null if N/A. */
+export function formatThresholdScore(
+  uni: University,
+  locale: "kk" | "ru" = "kk",
+): string | null {
+  const label = thresholdSystemLabel(uni.thresholdKind, locale);
+  if (!label || uni.thresholdMax == null) return null;
+  if (uni.thresholdScore == null) {
+    return locale === "ru"
+      ? `${label} — свой конкурс`
+      : `${label} — өз конкурсы`;
+  }
+  return `${label} ${uni.thresholdScore}/${uni.thresholdMax}`;
 }
 
 export function recommendUniversities(
