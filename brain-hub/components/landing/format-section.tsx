@@ -42,7 +42,7 @@ export function FormatSection() {
               className="motion-safe:animate-rise"
               style={{ animationDelay: `${index * 80}ms` }}
             >
-              <div className="mb-4 inline-flex h-10 w-10 items-center justify-center rounded-lg border border-[var(--border)] bg-[var(--muted)] text-[var(--primary)]">
+              <div className="mb-4 inline-flex h-10 w-10 items-center justify-center bh-card bg-[var(--muted)] text-[var(--primary)]">
                 <item.icon className="h-5 w-5" aria-hidden />
               </div>
               <h3 className="font-display text-xl font-semibold text-[var(--foreground)]">

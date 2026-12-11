@@ -20,7 +20,7 @@ export default async function DashboardPage() {
 
   return (
     <DashboardShell>
-      <section className="bh-wash-blue rounded-lg border border-[var(--border)] p-6 sm:p-8">
+      <section className="bh-wash-blue rounded-2xl border border-[var(--border)] shadow-[var(--shadow-soft)] p-6 sm:p-8">
         <p className="text-xs font-semibold uppercase tracking-[0.14em] text-[var(--accent)]">
           Студент профилі
         </p>
@@ -48,7 +48,7 @@ export default async function DashboardPage() {
       </section>
 
       <section className="mt-6 grid gap-4 sm:grid-cols-2">
-        <div className="rounded-lg border border-[var(--border)] bg-[var(--background)] p-6">
+        <div className="bh-card p-6">
           <p className="text-sm text-[var(--muted-foreground)]">Жалпы прогресс</p>
           <p className="mt-2 font-display text-3xl font-semibold text-[var(--foreground)]">
             {progressPct}%
@@ -63,7 +63,7 @@ export default async function DashboardPage() {
             Бейне + үй жұмысы + тест нәтижелерінен есептеледі.
           </p>
         </div>
-        <div className="bh-wash-sand rounded-lg border border-[var(--border)] p-6">
+        <div className="bh-card p-6">
           <p className="text-sm text-[var(--muted-foreground)]">GPA</p>
           <p className="mt-2 font-display text-3xl font-semibold text-[var(--foreground)]">
             {Number(student.gpa).toFixed(2)}{" "}
@@ -105,7 +105,7 @@ export default async function DashboardPage() {
               <a
                 key={subject.id}
                 href={`/dashboard/subjects/${subject.slug}`}
-                className="rounded-lg border border-[var(--border)] bg-[var(--background)] p-5 transition-colors hover:border-[var(--primary)]"
+                className="bh-card bh-card-hover p-5"
               >
                 <h3 className="font-display text-lg font-semibold text-[var(--foreground)]">
                   {subject.name}

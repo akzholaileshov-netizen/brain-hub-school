@@ -1,6 +1,7 @@
 "use client";
 
 import Image from "next/image";
+import { Star } from "lucide-react";
 import {
   useMemo,
   useRef,
@@ -19,8 +20,53 @@ import { getTracks } from "@/lib/i18n/localize";
  */
 const HERO_STUDY_PHOTO = "/media/hero-study-v2.webp";
 
-/** Hero art: real study photo + self-animating CSS 3D track cube. */
+/** Hero art: real study photo with a floating caption card. */
 export function HeroVisual() {
+  const { t } = useI18n();
+  return (
+    <div className="mx-auto w-full max-w-md lg:mx-0 lg:max-w-lg lg:justify-self-end">
+      {/* —— Real study photograph —— */}
+      <figure className="relative pb-8 pl-3 pr-3 pt-3 sm:pl-6">
+        <span
+          className="bh-hero-blob -right-6 -top-6 h-56 w-56 sm:h-72 sm:w-72"
+          aria-hidden
+        />
+        <span
+          className="bh-hero-blob -bottom-2 -left-2 h-24 w-24 opacity-80"
+          aria-hidden
+        />
+        <div className="bh-hero-frame relative overflow-hidden rounded-[1.75rem] border-4">
+          <div className="relative aspect-[4/3] w-full">
+            <Image
+              src={HERO_STUDY_PHOTO}
+              alt={t("anim.heroVisualAlt")}
+              fill
+              priority
+              sizes="(max-width: 1024px) 100vw, 512px"
+              className="object-cover object-[center_20%]"
+            />
+          </div>
+        </div>
+        <figcaption className="bh-float-card absolute bottom-0 left-0 flex max-w-[17rem] items-center gap-3 px-4 py-3 sm:left-0">
+          <span
+            className="flex shrink-0 items-center gap-0.5 text-[var(--success)]"
+            aria-hidden
+          >
+            {Array.from({ length: 5 }, (_, i) => (
+              <Star key={i} className="h-3.5 w-3.5 fill-current" />
+            ))}
+          </span>
+          <span className="text-xs font-semibold leading-snug text-[var(--foreground)] sm:text-sm">
+            {t("anim.heroVisualCaption")}
+          </span>
+        </figcaption>
+      </figure>
+    </div>
+  );
+}
+
+/** Self-animating CSS 3D cube with the preparation tracks on its faces. */
+export function HeroTrackCube({ className = "" }: { className?: string }) {
   const { locale, t } = useI18n();
   const tracks = useMemo(() => getTracks(locale), [locale]);
   const sceneRef = useRef<HTMLDivElement>(null);
@@ -88,28 +134,11 @@ export function HeroVisual() {
   }
 
   return (
-    <div className="mx-auto flex w-full max-w-md flex-col gap-5 lg:mx-0 lg:justify-self-end">
-      {/* —— Real study photograph —— */}
-      <figure className="bh-hero-frame overflow-hidden rounded-lg border-2 bg-[var(--background)]">
-        <div className="relative aspect-[4/3] w-full">
-          <Image
-            src={HERO_STUDY_PHOTO}
-            alt={t("anim.heroVisualAlt")}
-            fill
-            priority
-            sizes="(max-width: 1024px) 100vw, 448px"
-            className="object-cover object-[center_20%]"
-          />
-        </div>
-        <figcaption className="bh-hero-caption border-t px-4 py-3 text-sm leading-snug text-[var(--foreground-soft)] sm:px-5">
-          {t("anim.heroVisualCaption")}
-        </figcaption>
-      </figure>
-
+    <div className={className}>
       {/* —— 3D track cube (auto-rotates; visible without interaction) —— */}
       <div
         ref={sceneRef}
-        className="bh-cube-scene relative mx-auto touch-none select-none"
+        className="bh-cube-scene bh-card relative mx-auto touch-none select-none bg-[var(--muted)]"
         style={
           {
             "--cube-rx": "-18deg",

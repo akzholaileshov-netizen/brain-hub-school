@@ -91,7 +91,7 @@ export function ContactFooter({ onNavigate }: ContactFooterProps) {
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label="Instagram"
-                className="bh-chip-5 inline-flex h-10 w-10 items-center justify-center rounded-lg border transition-opacity hover:opacity-85"
+                className="bh-chip-5 inline-flex h-10 w-10 items-center justify-center rounded-xl border transition-opacity hover:opacity-85"
               >
                 <MessageCircle className="h-4 w-4" />
               </a>
@@ -100,7 +100,7 @@ export function ContactFooter({ onNavigate }: ContactFooterProps) {
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label="Telegram"
-                className="bh-chip-1 inline-flex h-10 w-10 items-center justify-center rounded-lg border transition-opacity hover:opacity-85"
+                className="bh-chip-1 inline-flex h-10 w-10 items-center justify-center rounded-xl border transition-opacity hover:opacity-85"
               >
                 <Send className="h-4 w-4" />
               </a>
@@ -109,7 +109,7 @@ export function ContactFooter({ onNavigate }: ContactFooterProps) {
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label="TikTok"
-                className="bh-chip-6 inline-flex h-10 w-10 items-center justify-center rounded-lg border transition-opacity hover:opacity-85"
+                className="bh-chip-6 inline-flex h-10 w-10 items-center justify-center rounded-xl border transition-opacity hover:opacity-85"
               >
                 <Music2 className="h-4 w-4" />
               </a>

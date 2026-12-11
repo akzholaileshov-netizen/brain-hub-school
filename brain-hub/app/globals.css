@@ -4,31 +4,35 @@
 @custom-variant dark (&:where(.dark, .dark *));
 
 :root {
-  /* Startup light: white canvas, blue main accent, soft supporting washes */
+  /* Clean Light: white canvas, sky-blue accent, soft elevated cards */
   --background: #ffffff;
-  --foreground: #0a0a0a;
+  --foreground: #0f172a;
   --card: #ffffff;
-  --muted: #fafafa;
-  --muted-foreground: #737373;
-  --foreground-soft: #525252;
-  --border: #e5e5e5;
-  --primary: #2563eb;
-  --primary-hover: #1d4ed8;
+  --muted: #f5f8fc;
+  --muted-foreground: #64748b;
+  --foreground-soft: #475569;
+  --border: #e3eaf3;
+  --primary: #0b84d8;
+  --primary-hover: #0a6fb6;
   --primary-foreground: #ffffff;
-  --accent: #2563eb;
-  --accent-hover: #1d4ed8;
+  --accent: #0b84d8;
+  --accent-hover: #0a6fb6;
   --accent-foreground: #ffffff;
   --destructive: #dc2626;
   --destructive-foreground: #ffffff;
-  --ring: #2563eb;
+  --ring: #0b84d8;
   --success: #16a34a;
   --warning: #ca8a04;
-  --shadow-soft: none;
+  --shadow-soft: 0 1px 2px rgb(15 23 42 / 0.04),
+    0 12px 32px -14px rgb(11 92 160 / 0.22);
+  --shadow-lift: 0 2px 4px rgb(15 23 42 / 0.04),
+    0 24px 48px -20px rgb(11 92 160 / 0.32);
+  --shadow-primary: 0 10px 24px -10px rgb(11 132 216 / 0.55);
 
   /* Soft section washes + chip accents (flat, no gradients) */
-  --wash-blue: #e8f1ff;
-  --wash-sand: #f3eee4;
-  --wash-teal: #e6f5f2;
+  --wash-blue: #eef6fd;
+  --wash-sand: #f7f9fc;
+  --wash-teal: #effaf8;
   --chip-1: #dbeafe;
   --chip-1-fg: #1e40af;
   --chip-2: #d1fae5;
@@ -41,7 +45,7 @@
   --chip-5-fg: #9d174d;
   --chip-6: #ccfbf1;
   --chip-6-fg: #0f766e;
-  --frame-accent: #60a5fa;
+  --frame-accent: #7cc4f2;
 
   --popover: var(--card);
   --popover-foreground: var(--foreground);
@@ -61,18 +65,20 @@
   --muted-foreground: #a1a1aa;
   --foreground-soft: #d4d4d8;
   --border: #27272a;
-  --primary: #3b82f6;
-  --primary-hover: #60a5fa;
-  --primary-foreground: #ffffff;
-  --accent: #3b82f6;
-  --accent-hover: #60a5fa;
-  --accent-foreground: #ffffff;
+  --primary: #38a9f0;
+  --primary-hover: #7cc4f2;
+  --primary-foreground: #04111c;
+  --accent: #38a9f0;
+  --accent-hover: #7cc4f2;
+  --accent-foreground: #04111c;
   --destructive: #f87171;
   --destructive-foreground: #09090b;
-  --ring: #3b82f6;
+  --ring: #38a9f0;
   --success: #4ade80;
   --warning: #facc15;
-  --shadow-soft: none;
+  --shadow-soft: 0 1px 2px rgb(0 0 0 / 0.3);
+  --shadow-lift: 0 18px 40px -20px rgb(0 0 0 / 0.6);
+  --shadow-primary: none;
 
   --wash-blue: #0f1a2e;
   --wash-sand: #1c1914;
@@ -142,20 +148,92 @@ h5,
 h6,
 .font-display {
   font-family: var(--font-display);
-  font-weight: 600;
+  font-weight: 700;
   letter-spacing: -0.03em;
 }
 
 h1 {
-  font-weight: 600;
+  font-weight: 800;
 }
 
 h2 {
-  font-weight: 600;
+  font-weight: 700;
 }
 
 .shadow-soft {
-  box-shadow: none;
+  box-shadow: var(--shadow-soft);
+}
+
+@layer components {
+/* —— Clean Light surfaces —— */
+.bh-card {
+  border: 1px solid var(--border);
+  border-radius: 1rem;
+  background: var(--card);
+  box-shadow: var(--shadow-soft);
+}
+
+.bh-card-hover {
+  transition:
+    box-shadow 200ms ease,
+    transform 200ms ease,
+    border-color 200ms ease;
+}
+
+.bh-card-hover:hover {
+  box-shadow: var(--shadow-lift);
+  transform: translateY(-2px);
+  border-color: color-mix(in srgb, var(--primary) 35%, var(--border));
+}
+
+.bh-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  border-radius: 9999px;
+  border: 1px solid color-mix(in srgb, var(--primary) 22%, transparent);
+  background: var(--wash-blue);
+  padding: 0.35rem 0.85rem;
+  font-size: 0.8125rem;
+  font-weight: 600;
+  color: var(--primary);
+}
+
+.bh-eyebrow-icon {
+  display: inline-flex;
+  height: 1.5rem;
+  width: 1.5rem;
+  align-items: center;
+  justify-content: center;
+  margin-left: -0.45rem;
+  border-radius: 9999px;
+  background: var(--card);
+  box-shadow: var(--shadow-soft);
+}
+
+.bh-accent-text {
+  color: var(--primary);
+}
+
+.bh-hero-blob {
+  position: absolute;
+  border-radius: 9999px;
+  background: var(--wash-blue);
+}
+
+.bh-float-card {
+  border: 1px solid var(--border);
+  border-radius: 0.875rem;
+  background: var(--card);
+  box-shadow: var(--shadow-lift);
+}
+
+.bh-stat-value {
+  font-family: var(--font-display);
+  font-weight: 800;
+  letter-spacing: -0.04em;
+  color: var(--primary);
+}
 }
 
 /* —— Micro / entrance keyframes —— */
@@ -388,8 +466,8 @@ h2 {
 }
 
 .bh-hero-frame {
-  border-color: var(--frame-accent);
-  box-shadow: 0 0 0 1px color-mix(in srgb, var(--primary) 12%, transparent);
+  border-color: var(--card);
+  box-shadow: var(--shadow-lift);
 }
 
 .bh-hero-caption {
@@ -472,10 +550,10 @@ h2 {
   align-items: center;
   justify-content: center;
   padding: 0.65rem;
-  border-radius: 8px;
+  border-radius: 14px;
   border: 1px solid var(--border);
   background: var(--card);
-  box-shadow: none;
+  box-shadow: var(--shadow-soft);
   backface-visibility: hidden;
   -webkit-backface-visibility: hidden;
 }

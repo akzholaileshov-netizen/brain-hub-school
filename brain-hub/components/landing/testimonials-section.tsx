@@ -23,7 +23,7 @@ export function TestimonialsSection() {
           {reviews.map((review) => (
             <blockquote
               key={review.name}
-              className="rounded-lg border border-[var(--border)] bg-[var(--background)] p-6"
+              className="bh-card p-6"
             >
               <p className="text-sm leading-relaxed text-[var(--foreground-soft)] sm:text-base">
                 “{review.quote}”

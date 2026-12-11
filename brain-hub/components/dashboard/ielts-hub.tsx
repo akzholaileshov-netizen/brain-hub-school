@@ -173,7 +173,7 @@ export function IeltsHub({
                 <a
                   key={mod.id}
                   href={`/dashboard/subjects/${mod.slug}?scope=${prominent ? "track" : "ielts"}`}
-                  className="rounded-lg border border-[var(--border)] bg-[var(--background)] p-5 transition-colors hover:border-[var(--primary)]"
+                  className="bh-card p-5 transition-colors hover:border-[var(--primary)]"
                 >
                   <h3 className="font-display text-lg font-semibold text-[var(--foreground)]">
                     {mod.name}
@@ -196,7 +196,7 @@ export function IeltsHub({
           <section className="grid gap-5 lg:grid-cols-2">
             <form
               onSubmit={bookSession}
-              className="rounded-lg border border-[var(--border)] bg-[var(--background)] p-5 space-y-4"
+              className="bh-card p-5 space-y-4"
             >
               <h2 className="font-display text-lg font-semibold text-[var(--foreground)]">
                 Ментормен сессия брондау
@@ -238,7 +238,7 @@ export function IeltsHub({
               </Button>
             </form>
 
-            <div className="rounded-lg border border-[var(--border)] bg-[var(--background)] p-5">
+            <div className="bh-card p-5">
               <h2 className="font-display text-lg font-semibold text-[var(--foreground)]">
                 Алдағы брондаулар
               </h2>

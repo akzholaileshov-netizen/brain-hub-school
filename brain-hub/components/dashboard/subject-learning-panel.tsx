@@ -131,7 +131,7 @@ export function SubjectLearningPanel({ subject }: Props) {
           )}
         </div>
 
-        <div className="rounded-lg border border-[var(--border)] bg-[var(--background)] p-4">
+        <div className="bh-card p-4">
           <h2 className="font-display text-lg font-semibold text-[var(--foreground)]">
             Бейне сабақтар
           </h2>
@@ -244,7 +244,7 @@ function AssessmentCard({
   }
 
   return (
-    <article className="rounded-lg border border-[var(--border)] bg-[var(--background)] p-5">
+    <article className="bh-card p-5">
       <div className="flex flex-wrap items-center justify-between gap-2">
         <div>
           <p className="text-xs font-semibold uppercase tracking-[0.12em] text-[var(--accent)]">

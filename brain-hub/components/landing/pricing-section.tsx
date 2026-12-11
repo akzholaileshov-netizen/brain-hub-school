@@ -24,7 +24,7 @@ export function PricingSection({ onRegister }: PricingSectionProps) {
           </p>
         </div>
 
-        <p className="mt-6 max-w-2xl rounded-lg border border-[var(--border)] bg-[var(--muted)] px-4 py-3 text-sm text-[var(--foreground-soft)]">
+        <p className="mt-6 max-w-2xl bh-card bg-[var(--muted)] px-4 py-3 text-sm text-[var(--foreground-soft)]">
           {locale === "ru" ? meta.disclaimerRu : meta.disclaimerKk}
         </p>
 

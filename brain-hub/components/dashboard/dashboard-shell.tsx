@@ -9,17 +9,17 @@ type Props = {
 
 export function DashboardShell({ children, title = "Жеке кабинет" }: Props) {
   return (
-    <div className="min-h-full bg-[var(--background)] text-[var(--foreground)]">
-      <header className="border-b border-[var(--border)] bg-[var(--background)]">
+    <div className="min-h-full bg-[var(--muted)] text-[var(--foreground)]">
+      <header className="sticky top-0 z-30 border-b border-[var(--border)] bg-[var(--background)]/90 backdrop-blur-md">
         <div className="mx-auto flex max-w-6xl items-center justify-between gap-3 px-4 py-3.5 sm:px-6 lg:px-8">
           <div className="flex items-center gap-4">
             <a
               href="/dashboard"
-              className="font-display text-lg font-semibold tracking-tight text-[var(--foreground)] sm:text-xl"
+              className="font-display text-lg font-bold tracking-tight text-[var(--foreground)] sm:text-xl"
             >
-              Brain Hub
+              Brain <span className="bh-accent-text">Hub</span>
             </a>
-            <nav className="hidden items-center gap-3 text-sm font-medium text-[var(--foreground-soft)] sm:flex">
+            <nav className="hidden items-center gap-5 text-[0.8rem] font-semibold uppercase tracking-[0.06em] text-[var(--foreground-soft)] sm:flex">
               <a href="/dashboard" className="hover:text-[var(--primary)]">
                 Басты бет
               </a>

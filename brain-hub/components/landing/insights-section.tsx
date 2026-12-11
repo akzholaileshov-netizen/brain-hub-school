@@ -53,14 +53,14 @@ export function InsightsSection() {
   return (
     <section
       id="insights"
-      className="bh-wash-sand scroll-mt-24 border-b border-[var(--border)] py-16 sm:py-20"
+      className="bh-wash-sand scroll-mt-24 overflow-x-clip border-b border-[var(--border)] py-16 sm:py-20"
     >
       <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
         <ScrollReveal>
-          <p className="text-xs font-semibold uppercase tracking-[0.14em] text-[var(--primary)]">
+          <p className="bh-eyebrow">
             {t("anim.insightsEyebrow")}
           </p>
-          <h2 className="mt-3 max-w-xl font-display text-3xl font-semibold tracking-tight text-[var(--foreground)] sm:text-4xl">
+          <h2 className="mt-4 max-w-xl font-display text-3xl tracking-tight text-[var(--foreground)] sm:text-4xl">
             {t("anim.insightsTitle")}
           </h2>
           <p className="mt-3 max-w-lg text-base text-[var(--foreground-soft)]">
@@ -72,7 +72,7 @@ export function InsightsSection() {
           <ScrollReveal delayMs={80}>
             <div
               ref={chartRef}
-              className="rounded-lg border border-[var(--border)] bg-[var(--background)] p-5 sm:p-6"
+              className="bh-card p-5 sm:p-7"
             >
               <h3 className="font-display text-lg font-semibold text-[var(--foreground)]">
                 {t("anim.chartTitle")}
@@ -144,7 +144,7 @@ export function InsightsSection() {
               {PHOTOS.map((photo) => (
                 <figure
                   key={photo.src}
-                  className="overflow-hidden rounded-lg border border-[var(--border)] bg-[var(--muted)]"
+                  className="bh-card bh-card-hover overflow-hidden bg-[var(--muted)]"
                 >
                   <div className="relative aspect-[16/10] w-full">
                     <Image

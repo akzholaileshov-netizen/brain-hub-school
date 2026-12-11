@@ -21,7 +21,7 @@ export function TrackMarquee() {
   return (
     <section
       aria-label={t("anim.marqueeLabel")}
-      className="bh-marquee bh-wash-blue border-y border-[var(--border)] py-5"
+      className="bh-marquee bh-wash-blue border-b border-[var(--border)] py-6"
     >
       <div className="overflow-hidden">
         <div className="bh-marquee-track gap-2.5 px-3">
@@ -30,7 +30,7 @@ export function TrackMarquee() {
             return (
               <span
                 key={`${track.id}-${i}`}
-                className={`inline-flex shrink-0 items-center gap-2 rounded-md border px-3.5 py-1.5 text-sm font-medium ${chip}`}
+                className={`inline-flex shrink-0 items-center gap-2 rounded-full border px-4 py-2 text-sm font-semibold ${chip}`}
               >
                 <span
                   className="h-2 w-2 rounded-full bg-current opacity-70"

@@ -231,7 +231,7 @@ export function QuizSection({
           </div>
         )}
 
-        <div className="mt-8 rounded-lg border border-[var(--border)] bg-[var(--background)] p-5 sm:p-8">
+        <div className="mt-8 bh-card p-5 sm:p-8">
           {phase === "start" && (
             <div className="motion-safe:animate-rise space-y-5">
               <p className="text-xs font-semibold uppercase tracking-[0.14em] text-[var(--primary)]">
@@ -347,7 +347,7 @@ export function QuizSection({
                       return (
                         <li
                           key={item.profession.id}
-                          className="rounded-xl border border-[var(--border)] bg-[var(--muted)]/40 p-4"
+                          className="bh-card bg-[var(--muted)]/40 p-4"
                         >
                           <div className="flex flex-wrap items-start justify-between gap-2">
                             <div>
@@ -403,7 +403,7 @@ export function QuizSection({
                 {phase === "uni-form" && (
                   <form
                     onSubmit={onSubmitForm}
-                    className="space-y-5 rounded-xl border border-[var(--border)] bg-[var(--muted)]/30 p-4 sm:p-5"
+                    className="space-y-5 bh-card bg-[var(--muted)]/30 p-4 sm:p-5"
                   >
                     <div>
                       <h4 className="font-display text-lg font-semibold text-[var(--foreground)]">
@@ -595,7 +595,7 @@ function UniversityList({
               <button
                 type="button"
                 onClick={() => onSelect(item)}
-                className="w-full overflow-hidden rounded-xl border border-[var(--border)] bg-[var(--muted)]/40 text-left transition-colors hover:border-[var(--primary)]/40 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--ring)]"
+                className="bh-card bh-card-hover w-full overflow-hidden text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--ring)]"
               >
                 <div className="relative aspect-[16/7] w-full bg-[var(--muted)] sm:aspect-[21/8]">
                   <Image

@@ -42,7 +42,7 @@ export function BackButton() {
     <button
       type="button"
       onClick={handleBack}
-      className="inline-flex h-12 min-w-[7.5rem] items-center justify-center gap-2 rounded-md bg-[var(--destructive)] px-5 text-base font-semibold text-[var(--destructive-foreground)] transition-opacity hover:opacity-90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--destructive)] focus-visible:ring-offset-2 focus-visible:ring-offset-[var(--background)] active:opacity-80"
+      className="inline-flex h-12 min-w-[7.5rem] items-center justify-center gap-2 rounded-xl bg-[var(--destructive)] shadow-[0_10px_24px_-12px_rgb(220_38_38/0.6)] px-5 text-base font-semibold text-[var(--destructive-foreground)] transition-opacity hover:opacity-90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--destructive)] focus-visible:ring-offset-2 focus-visible:ring-offset-[var(--background)] active:opacity-80"
       aria-label={t("nav.back")}
     >
       <ArrowLeft className="h-5 w-5 shrink-0" aria-hidden />

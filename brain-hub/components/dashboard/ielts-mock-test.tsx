@@ -169,7 +169,7 @@ export function IeltsMockTest({
   }
 
   return (
-    <section className="rounded-lg border border-[var(--border)] bg-[var(--background)] p-5 sm:p-6">
+    <section className="bh-card p-5 sm:p-6">
       <div className="flex flex-wrap items-start justify-between gap-3">
         <div>
           <h2 className="font-display text-lg font-semibold text-[var(--foreground)]">
@@ -271,7 +271,7 @@ export function IeltsMockTest({
                 return (
                   <div key={q.id} className="space-y-3">
                     {showPassage && passage && (
-                      <article className="rounded-xl border border-[var(--border)] bg-[var(--muted)]/40 p-4 text-sm leading-relaxed text-[var(--foreground)]">
+                      <article className="bh-card bg-[var(--muted)]/40 p-4 text-sm leading-relaxed text-[var(--foreground)]">
                         <h3 className="font-display text-base font-semibold">
                           {passage.title}
                         </h3>
@@ -302,7 +302,7 @@ export function IeltsMockTest({
                         ))}
                       {q.type === "short" && (
                         <input
-                          className="flex h-11 w-full rounded-lg border border-[var(--border)] bg-[var(--background)] px-3 text-sm"
+                          className="flex h-11 w-full bh-card px-3 text-sm"
                           value={
                             typeof answers[q.id] === "string"
                               ? (answers[q.id] as string)
@@ -314,7 +314,7 @@ export function IeltsMockTest({
                       )}
                       {q.type === "writing" && (
                         <textarea
-                          className="min-h-40 w-full rounded-lg border border-[var(--border)] bg-[var(--background)] px-3 py-2 text-sm"
+                          className="min-h-40 w-full bh-card px-3 py-2 text-sm"
                           value={
                             typeof answers[q.id] === "string"
                               ? (answers[q.id] as string)

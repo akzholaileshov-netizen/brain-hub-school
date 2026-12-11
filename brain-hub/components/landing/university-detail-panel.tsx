@@ -156,7 +156,7 @@ export function UniversityDetailPanel({
         <div className="mx-auto max-w-3xl space-y-6">
           {tab === "detail" ? (
             <>
-              <section className="overflow-hidden rounded-lg border border-[var(--border)] bg-[var(--background)]">
+              <section className="overflow-hidden bh-card">
                 <div className="relative aspect-[16/9] w-full bg-[var(--muted)]">
                   {!photoReady && (
                     <Skeleton className="absolute inset-0 h-full w-full rounded-none" />
@@ -194,7 +194,7 @@ export function UniversityDetailPanel({
               </section>
 
               <section className="grid gap-3 sm:grid-cols-3">
-                <div className="rounded-xl border border-[var(--border)] bg-[var(--muted)]/40 p-4">
+                <div className="bh-card bg-[var(--muted)]/40 p-4">
                   <p className="text-xs font-semibold text-[var(--muted-foreground)]">
                     {t("uni.threshold")}
                   </p>
@@ -205,7 +205,7 @@ export function UniversityDetailPanel({
                     {t("uni.thresholdHint")}
                   </p>
                 </div>
-                <div className="rounded-xl border border-[var(--border)] bg-[var(--muted)]/40 p-4">
+                <div className="bh-card bg-[var(--muted)]/40 p-4">
                   <p className="text-xs font-semibold text-[var(--muted-foreground)]">
                     {t("uni.minGpa")}
                   </p>
@@ -216,7 +216,7 @@ export function UniversityDetailPanel({
                     {t("uni.yourGpa", { gpa: profile.gpa.toFixed(2) })}
                   </p>
                 </div>
-                <div className="rounded-xl border border-[var(--border)] bg-[var(--muted)]/40 p-4">
+                <div className="bh-card bg-[var(--muted)]/40 p-4">
                   <p className="text-xs font-semibold text-[var(--muted-foreground)]">
                     {t("uni.typicalIelts")}
                   </p>
@@ -235,7 +235,7 @@ export function UniversityDetailPanel({
                 </div>
               </section>
 
-              <section className="rounded-lg border border-[var(--border)] bg-[var(--background)]p-5">
+              <section className="bh-card p-5">
                 <h3 className="font-display text-lg font-semibold text-[var(--foreground)]">
                   {t("uni.programs")}
                 </h3>
@@ -254,7 +254,7 @@ export function UniversityDetailPanel({
                 </ul>
               </section>
 
-              <section className="rounded-lg border border-[var(--border)] bg-[var(--background)]p-5">
+              <section className="bh-card p-5">
                 <h3 className="font-display text-lg font-semibold text-[var(--foreground)]">
                   {t("uni.majors")}
                 </h3>
@@ -275,7 +275,7 @@ export function UniversityDetailPanel({
             </>
           ) : (
             <div id="uni-charts" className="space-y-6">
-              <section className="rounded-lg border border-[var(--border)] bg-[var(--background)]p-5">
+              <section className="bh-card p-5">
                 <h3 className="font-display text-lg font-semibold text-[var(--foreground)]">
                   {t("uni.barsTitle")}
                 </h3>
@@ -308,7 +308,7 @@ export function UniversityDetailPanel({
                 </div>
               </section>
 
-              <section className="rounded-lg border border-[var(--border)] bg-[var(--background)]p-5">
+              <section className="bh-card p-5">
                 <h3 className="font-display text-lg font-semibold text-[var(--foreground)]">
                   {t("uni.radarTitle")}
                 </h3>

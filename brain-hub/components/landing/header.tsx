@@ -73,15 +73,31 @@ export function Header({
 
   return (
     <>
-      <header className="sticky top-0 z-40 border-b border-[var(--border)] bg-[var(--background)]">
-        <div className="mx-auto flex max-w-6xl items-center justify-between px-4 py-3 sm:px-6 lg:px-8">
+      <header className="sticky top-0 z-40 border-b border-[var(--border)] bg-[var(--background)]/90 backdrop-blur-md">
+        <div className="mx-auto flex max-w-6xl items-center justify-between gap-4 px-4 py-3.5 sm:px-6 lg:px-8">
           <a
             href="#top"
-            className="inline-flex items-center gap-2 font-display text-lg font-semibold tracking-tight text-[var(--foreground)] transition-opacity hover:opacity-80 sm:text-xl"
+            className="inline-flex items-center gap-2 font-display text-lg font-bold tracking-tight text-[var(--foreground)] transition-opacity hover:opacity-80 sm:text-xl"
           >
-            <BrainHubMark className="h-7 w-7" />
-            Brain Hub
+            <BrainHubMark className="h-7 w-7 text-[var(--primary)]" />
+            Brain <span className="bh-accent-text">Hub</span>
           </a>
+
+          <nav
+            aria-label={t("nav.menu")}
+            className="hidden items-center gap-5 xl:flex"
+          >
+            {nav.slice(0, 6).map((item) => (
+              <button
+                key={item.id}
+                type="button"
+                className="text-[0.8rem] font-semibold uppercase tracking-[0.06em] text-[var(--foreground-soft)] transition-colors hover:text-[var(--primary)]"
+                onClick={() => handleNav(item.target)}
+              >
+                {item.label}
+              </button>
+            ))}
+          </nav>
 
           <div className="flex items-center gap-2">
             <LanguageToggle className="hidden sm:inline-flex" />
@@ -113,7 +129,7 @@ export function Header({
             )}
             <button
               type="button"
-              className="inline-flex h-10 w-10 items-center justify-center rounded-md border border-[var(--border)] text-[var(--foreground)] hover:bg-[var(--muted)]"
+              className="inline-flex h-10 w-10 items-center justify-center rounded-lg border border-[var(--border)] text-[var(--foreground)] hover:bg-[var(--muted)]"
               aria-label={menuOpen ? t("nav.close") : t("nav.open")}
               aria-expanded={menuOpen}
               onClick={() => setMenuOpen(!menuOpen)}

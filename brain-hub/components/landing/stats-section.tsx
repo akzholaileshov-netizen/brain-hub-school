@@ -47,7 +47,7 @@ export function StatsSection() {
         <div ref={ref} className="mt-14 grid gap-4 sm:grid-cols-3">
           {stats.map((stat, i) => (
             <ScrollReveal key={stat.label} delayMs={i * 90}>
-              <div className="rounded-xl border border-[var(--border)] bg-[var(--muted)] px-6 py-8">
+              <div className="bh-card bg-[var(--muted)] px-6 py-8">
                 <p className="font-display text-4xl font-semibold tracking-tight text-[var(--foreground)] sm:text-5xl">
                   {stat.value}
                 </p>
