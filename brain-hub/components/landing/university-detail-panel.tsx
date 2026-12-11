@@ -2,7 +2,7 @@
 
 import { useEffect, useMemo, useState } from "react";
 import Image from "next/image";
-import { X } from "lucide-react";
+import { BarChart3, MapPin, X } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { useI18n } from "@/components/i18n-provider";
 import { Skeleton } from "@/components/motion/spinner";
@@ -10,7 +10,9 @@ import type { CareerQuizResult } from "@/lib/career-quiz";
 import {
   universityDisplayName,
   universityNotes,
+  universityPlace,
 } from "@/lib/i18n/localize";
+import { requirementPills } from "@/components/landing/university-card";
 import {
   buildProgramLabels,
   buildRelatedMajorLabels,
@@ -26,48 +28,11 @@ type UniversityDetailPanelProps = {
   match: UniversityMatch;
   profile: StudentAcademicProfile;
   quiz: CareerQuizResult;
+  initialTab?: Tab;
   onClose: () => void;
 };
 
 type Tab = "detail" | "charts";
-
-const COUNTRY_RU: Record<string, string> = {
-  АҚШ: "США",
-  Ұлыбритания: "Великобритания",
-  Швейцария: "Швейцария",
-  Сингапур: "Сингапур",
-  Германия: "Германия",
-  Канада: "Канада",
-  Австралия: "Австралия",
-  "Оңтүстік Корея": "Южная Корея",
-  Жапония: "Япония",
-  Нидерланд: "Нидерланды",
-  Гонконг: "Гонконг",
-  Қазақстан: "Казахстан",
-  Ресей: "Россия",
-};
-
-const CITY_RU: Record<string, string> = {
-  Кембридж: "Кембридж",
-  Стэнфорд: "Стэнфорд",
-  Оксфорд: "Оксфорд",
-  Цюрих: "Цюрих",
-  Сингапур: "Сингапур",
-  Мюнхен: "Мюнхен",
-  Торонто: "Торонто",
-  Мельбурн: "Мельбурн",
-  Тэджон: "Тэджон",
-  Токио: "Токио",
-  Беркли: "Беркли",
-  Делфт: "Делфт",
-  Гонконг: "Гонконг",
-  Монреаль: "Монреаль",
-  Астана: "Астана",
-  Алматы: "Алматы",
-  Мәскеу: "Москва",
-  "Санкт-Петербург": "Санкт-Петербург",
-  Долгопрудный: "Долгопрудный",
-};
 
 const REGION_LABEL_KEY = {
   kz: "uni.kindKz",
@@ -81,10 +46,11 @@ export function UniversityDetailPanel({
   match,
   profile,
   quiz,
+  initialTab = "detail",
   onClose,
 }: UniversityDetailPanelProps) {
   const { locale, t } = useI18n();
-  const [tab, setTab] = useState<Tab>("detail");
+  const [tab, setTab] = useState<Tab>(initialTab);
   const [loadedPhotoId, setLoadedPhotoId] = useState<string | null>(null);
   const uni = match.university;
   const photoReady = loadedPhotoId === uni.id;
@@ -103,9 +69,7 @@ export function UniversityDetailPanel({
 
   const displayName = universityDisplayName(locale, uni);
   const notes = universityNotes(locale, uni);
-  const country =
-    locale === "ru" ? (COUNTRY_RU[uni.country] ?? uni.country) : uni.country;
-  const city = locale === "ru" ? (CITY_RU[uni.city] ?? uni.city) : uni.city;
+  const { city, country } = universityPlace(locale, uni);
 
   return (
     <div
@@ -170,26 +134,92 @@ export function UniversityDetailPanel({
                     className={`object-cover transition-opacity duration-500 ${photoReady ? "opacity-100" : "opacity-0"}`}
                     onLoad={() => setLoadedPhotoId(uni.id)}
                   />
-                </div>
-                <div className="p-5">
-                  <p className="text-xs font-semibold uppercase tracking-[0.12em] text-[var(--primary)]">
+                  <div className="absolute inset-x-0 bottom-0 h-1/2 bg-gradient-to-t from-black/70 to-transparent" />
+                  <span className="absolute right-3 top-3 rounded-full bg-white/95 px-3 py-1 text-sm font-semibold text-[#0f172a] shadow-sm">
                     {t("uni.match")} · {match.matchPercent}%
-                  </p>
-                  <h2 className="mt-2 font-display text-2xl font-semibold text-[var(--foreground)]">
+                  </span>
+                  <span className="absolute bottom-3 left-4 right-4 truncate text-xs font-semibold text-white">
+                    {t(REGION_LABEL_KEY[uni.kind])} ·{" "}
+                    {t("uni.photoCredit", { file: uni.photoFile })}
+                  </span>
+                </div>
+                <div className="p-5 sm:p-6">
+                  <h2 className="font-display text-2xl font-semibold text-[var(--foreground)]">
                     {displayName}
                   </h2>
-                  <p className="mt-1 text-sm text-[var(--muted-foreground)]">
-                    {city}, {country} · {t(REGION_LABEL_KEY[uni.kind])}
+                  <p className="mt-1 flex items-center gap-1.5 text-sm text-[var(--muted-foreground)]">
+                    <MapPin className="h-4 w-4 shrink-0" aria-hidden />
+                    {city}, {country}
                   </p>
+                  <ul
+                    className="mt-4 flex flex-wrap gap-2"
+                    aria-label={t("uni.requirements")}
+                  >
+                    {requirementPills(uni, locale, t).map((label) => (
+                      <li
+                        key={label}
+                        className="rounded-md bg-[var(--chip-4)] px-2.5 py-1 text-xs font-medium text-[var(--chip-4-fg)]"
+                      >
+                        {label}
+                      </li>
+                    ))}
+                  </ul>
                   <p className="mt-4 text-sm leading-relaxed text-[var(--foreground-soft)]">
                     {notes}
                   </p>
-                  <p className="mt-3 text-sm text-[var(--foreground-soft)]">
-                    {match.whyKk}
+                  <ul
+                    className="mt-4 flex flex-wrap gap-2"
+                    aria-label={t("uni.programs")}
+                  >
+                    {programs.map((p) => (
+                      <li
+                        key={p.id}
+                        className="rounded-md bg-[var(--chip-6)] px-2.5 py-1 text-xs font-medium text-[var(--chip-6-fg)]"
+                      >
+                        {p.label}
+                      </li>
+                    ))}
+                  </ul>
+                  <p className="mt-2 text-[11px] text-[var(--muted-foreground)]">
+                    {t("uni.programsHint")}
                   </p>
-                  <p className="mt-3 text-[10px] leading-snug text-[var(--muted-foreground)]">
-                    {t("uni.photoCredit", { file: uni.photoFile })}
-                  </p>
+
+                  <div className="mt-5 border-t border-[var(--border)] pt-4">
+                    <p className="text-xs font-medium text-[var(--muted-foreground)]">
+                      {t("uni.majorsByTrack")}
+                    </p>
+                    <p className="mt-1 text-sm leading-relaxed text-[var(--foreground)]">
+                      {majors.map((m) => m.label).join(" · ")}
+                    </p>
+                  </div>
+
+                  <div className="mt-4 border-t border-[var(--border)] pt-4">
+                    <p className="text-xs font-medium text-[var(--muted-foreground)]">
+                      {t("uni.whyYou")}
+                    </p>
+                    <p className="mt-1 text-sm text-[var(--foreground-soft)]">
+                      {match.whyKk}
+                    </p>
+                    <p className="mt-2 text-xs text-[var(--muted-foreground)]">
+                      {t("uni.trackCount", { n: programs.length })} ·{" "}
+                      {t("uni.professionCount", { n: majors.length })}
+                    </p>
+                  </div>
+
+                  <div className="mt-4 flex items-center justify-between gap-3 border-t border-[var(--border)] pt-4">
+                    <p className="text-xs text-[var(--muted-foreground)]">
+                      {match.thresholdHintKk} · {match.gpaHintKk} ·{" "}
+                      {match.ieltsHintKk}
+                    </p>
+                    <button
+                      type="button"
+                      onClick={() => setTab("charts")}
+                      className="inline-flex shrink-0 items-center gap-1 text-xs text-[var(--muted-foreground)] underline underline-offset-2 hover:text-[var(--foreground)]"
+                    >
+                      <BarChart3 className="h-3.5 w-3.5" aria-hidden />
+                      {t("uni.chartsLink")}
+                    </button>
+                  </div>
                 </div>
               </section>
 
@@ -233,40 +263,6 @@ export function UniversityDetailPanel({
                       : t("uni.yourIeltsNone")}
                   </p>
                 </div>
-              </section>
-
-              <section className="bh-card p-5">
-                <h3 className="font-display text-lg font-semibold text-[var(--foreground)]">
-                  {t("uni.programs")}
-                </h3>
-                <p className="mt-1 text-xs text-[var(--muted-foreground)]">
-                  {t("uni.programsHint")}
-                </p>
-                <ul className="mt-4 flex flex-wrap gap-2">
-                  {programs.map((p) => (
-                    <li
-                      key={p.id}
-                      className="rounded-md border border-[var(--border)] bg-[var(--muted)] px-3 py-1.5 text-sm text-[var(--foreground)]"
-                    >
-                      {p.label}
-                    </li>
-                  ))}
-                </ul>
-              </section>
-
-              <section className="bh-card p-5">
-                <h3 className="font-display text-lg font-semibold text-[var(--foreground)]">
-                  {t("uni.majors")}
-                </h3>
-                <ul className="mt-4 space-y-2 text-sm text-[var(--foreground-soft)]">
-                  {majors.map((m) => (
-                    <li key={m.id}>• {m.label}</li>
-                  ))}
-                </ul>
-                <p className="mt-4 text-xs text-[var(--muted-foreground)]">
-                  {match.thresholdHintKk} · {match.gpaHintKk} ·{" "}
-                  {match.ieltsHintKk}
-                </p>
               </section>
 
               <Button type="button" onClick={() => setTab("charts")}>

@@ -1,7 +1,6 @@
 "use client";
 
 import { useEffect, useMemo, useState, type FormEvent } from "react";
-import Image from "next/image";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
@@ -21,6 +20,7 @@ import {
   localizeUniversityMatch,
 } from "@/lib/i18n/localize";
 import type { TrackId } from "@/lib/quiz-data";
+import { UniversityCard } from "@/components/landing/university-card";
 import { UniversityDetailPanel } from "@/components/landing/university-detail-panel";
 import {
   DEFAULT_ACADEMIC_PROFILE,
@@ -77,6 +77,9 @@ export function QuizSection({
     null,
   );
   const [selectedUni, setSelectedUni] = useState<UniversityMatch | null>(null);
+  const [selectedTab, setSelectedTab] = useState<"detail" | "charts">(
+    "detail",
+  );
 
   const current = questions[step];
   const selectedIndex = useMemo(() => {
@@ -209,7 +212,9 @@ export function QuizSection({
       id="quiz"
       className="scroll-mt-24 border-y border-[var(--border)] bg-[var(--muted)] py-20 sm:py-28"
     >
-      <div className="mx-auto max-w-3xl px-4 sm:px-6 lg:px-8">
+      <div
+        className={`mx-auto px-4 sm:px-6 lg:px-8 ${phase === "uni-results" ? "max-w-6xl" : "max-w-3xl"}`}
+      >
         <div className="max-w-2xl">
           <h2 className="font-display text-3xl font-semibold tracking-tight text-[var(--foreground)] sm:text-4xl">
             {meta.title}
@@ -513,17 +518,19 @@ export function QuizSection({
                           })
                         : t("quiz.profileNoIelts")}
                     </p>
+                    <p className="-mt-6 text-xs text-[var(--muted-foreground)]">
+                      {t("uni.thresholdHint")}
+                    </p>
 
                     {UNIVERSITY_REGIONS.map((region) => (
                       <UniversityList
                         key={region}
                         title={t(REGION_TITLE_KEY[region])}
                         items={uniRec[region]}
-                        relatedLabel={(profession, track) =>
-                          t("quiz.related", { profession, track })
-                        }
-                        openLabel={t("uni.openDetail")}
-                        onSelect={setSelectedUni}
+                        onSelect={(item, tab) => {
+                          setSelectedTab(tab);
+                          setSelectedUni(item);
+                        }}
                       />
                     ))}
 
@@ -560,7 +567,9 @@ export function QuizSection({
 
       {selectedUni && academic && result && (
         <UniversityDetailPanel
+          key={`${selectedUni.university.id}-${selectedTab}`}
           match={selectedUni}
+          initialTab={selectedTab}
           profile={academic}
           quiz={result}
           onClose={() => setSelectedUni(null)}
@@ -573,86 +582,29 @@ export function QuizSection({
 function UniversityList({
   title,
   items,
-  relatedLabel,
-  openLabel,
   onSelect,
 }: {
   title: string;
   items: UniversityMatch[];
-  relatedLabel: (profession: string, track: string) => string;
-  openLabel: string;
-  onSelect: (item: UniversityMatch) => void;
+  onSelect: (item: UniversityMatch, tab: "detail" | "charts") => void;
 }) {
   return (
     <div>
       <h4 className="font-display text-lg font-semibold text-[var(--foreground)]">
         {title}
       </h4>
-      <ol className="mt-4 space-y-3">
-        {items.map((item, index) => {
-          const u = item.university;
-          return (
-            <li key={u.id}>
-              <button
-                type="button"
-                onClick={() => onSelect(item)}
-                className="bh-card bh-card-hover w-full overflow-hidden text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--ring)]"
-              >
-                <div className="relative aspect-[16/7] w-full bg-[var(--muted)] sm:aspect-[21/8]">
-                  <Image
-                    src={u.photoUrl}
-                    alt={u.nameKk}
-                    fill
-                    sizes="(max-width: 768px) 100vw, 640px"
-                    className="object-cover"
-                  />
-                </div>
-                <div className="p-4">
-                  <div className="flex flex-wrap items-start justify-between gap-2">
-                    <div>
-                      <p className="text-xs font-semibold text-[var(--primary)]">
-                        #{index + 1}
-                      </p>
-                      <p className="mt-1 font-display text-base font-semibold text-[var(--foreground)] sm:text-lg">
-                        {u.nameKk}
-                      </p>
-                      <p className="mt-1 text-xs text-[var(--muted-foreground)]">
-                        {u.city}, {u.country}
-                      </p>
-                    </div>
-                    <p className="text-sm font-semibold text-[var(--foreground)]">
-                      {item.matchPercent}%
-                    </p>
-                  </div>
-                  <div className="mt-3 h-2 overflow-hidden rounded-full bg-[var(--foreground)]/10">
-                    <div
-                      className="h-full rounded-full bg-[var(--primary)]"
-                      style={{ width: `${item.matchPercent}%` }}
-                    />
-                  </div>
-                  <p className="mt-2 text-sm text-[var(--foreground-soft)]">
-                    {item.whyKk}
-                  </p>
-                  <p className="mt-2 text-xs text-[var(--muted-foreground)]">
-                    {item.thresholdHintKk} · {item.gpaHintKk}
-                  </p>
-                  <p className="mt-1 text-xs text-[var(--muted-foreground)]">
-                    {item.ieltsHintKk}
-                  </p>
-                  <p className="mt-1 text-xs text-[var(--muted-foreground)]">
-                    {relatedLabel(
-                      item.relatedProfessionKk,
-                      item.relatedTrackKk,
-                    )}
-                  </p>
-                  <p className="mt-3 text-xs font-semibold text-[var(--primary)]">
-                    {openLabel} →
-                  </p>
-                </div>
-              </button>
-            </li>
-          );
-        })}
+      <ol className="mt-4 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+        {items.map((item, index) => (
+          <li key={item.university.id}>
+            <UniversityCard
+              item={item}
+              rank={index + 1}
+              regionLabel={title}
+              onOpen={() => onSelect(item, "detail")}
+              onOpenCharts={() => onSelect(item, "charts")}
+            />
+          </li>
+        ))}
       </ol>
     </div>
   );

@@ -104,6 +104,31 @@ export function universityNotes(locale: Locale, uni: University): string {
   return UNIVERSITY_NOTES_RU[uni.id] ?? uni.notesKk;
 }
 
+const COUNTRY_RU: Record<string, string> = {
+  АҚШ: "США",
+  Ұлыбритания: "Великобритания",
+  Жапония: "Япония",
+  Нидерланд: "Нидерланды",
+  "Оңтүстік Корея": "Южная Корея",
+  Қазақстан: "Казахстан",
+  Ресей: "Россия",
+};
+
+const CITY_RU: Record<string, string> = {
+  Мәскеу: "Москва",
+};
+
+export function universityPlace(
+  locale: Locale,
+  uni: University,
+): { city: string; country: string } {
+  if (locale === "kk") return { city: uni.city, country: uni.country };
+  return {
+    city: CITY_RU[uni.city] ?? uni.city,
+    country: COUNTRY_RU[uni.country] ?? uni.country,
+  };
+}
+
 export function localizeUniversityMatch(
   locale: Locale,
   item: UniversityMatch,
