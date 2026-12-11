@@ -73,12 +73,12 @@ export function UniversityDetailPanel({
 
   return (
     <div
-      className="fixed inset-0 z-[60] flex flex-col bg-[var(--background)]"
+      className="fixed inset-0 z-[60] flex flex-col bg-[var(--page)]"
       role="dialog"
       aria-modal="true"
       aria-label={displayName}
     >
-      <div className="flex shrink-0 items-center justify-between gap-3 border-b border-[var(--border)] px-4 py-3.5 sm:px-6">
+      <div className="flex shrink-0 items-center justify-between gap-3 border-b border-[var(--page-border)] px-4 py-3.5 sm:px-6">
         <div className="min-w-0">
           <p className="truncate font-display text-base font-semibold text-[var(--foreground)] sm:text-lg">
             {displayName}
@@ -97,7 +97,7 @@ export function UniversityDetailPanel({
         </button>
       </div>
 
-      <div className="flex shrink-0 gap-2 border-b border-[var(--border)] px-4 py-2 sm:px-6">
+      <div className="flex shrink-0 gap-2 border-b border-[var(--page-border)] px-4 py-2 sm:px-6">
         <Button
           type="button"
           size="sm"
@@ -224,7 +224,7 @@ export function UniversityDetailPanel({
               </section>
 
               <section className="grid gap-3 sm:grid-cols-3">
-                <div className="bh-card bg-[var(--muted)]/40 p-4">
+                <div className="bh-card p-4">
                   <p className="text-xs font-semibold text-[var(--muted-foreground)]">
                     {t("uni.threshold")}
                   </p>
@@ -235,7 +235,7 @@ export function UniversityDetailPanel({
                     {t("uni.thresholdHint")}
                   </p>
                 </div>
-                <div className="bh-card bg-[var(--muted)]/40 p-4">
+                <div className="bh-card p-4">
                   <p className="text-xs font-semibold text-[var(--muted-foreground)]">
                     {t("uni.minGpa")}
                   </p>
@@ -246,7 +246,7 @@ export function UniversityDetailPanel({
                     {t("uni.yourGpa", { gpa: profile.gpa.toFixed(2) })}
                   </p>
                 </div>
-                <div className="bh-card bg-[var(--muted)]/40 p-4">
+                <div className="bh-card p-4">
                   <p className="text-xs font-semibold text-[var(--muted-foreground)]">
                     {t("uni.typicalIelts")}
                   </p>

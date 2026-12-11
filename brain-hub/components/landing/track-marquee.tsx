@@ -21,7 +21,7 @@ export function TrackMarquee() {
   return (
     <section
       aria-label={t("anim.marqueeLabel")}
-      className="bh-marquee bh-wash-blue border-b border-[var(--border)] py-6"
+      className="bh-marquee bh-page border-b border-[var(--page-border)] py-6"
     >
       <div className="overflow-hidden">
         <div className="bh-marquee-track gap-2.5 px-3">

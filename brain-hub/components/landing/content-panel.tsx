@@ -47,12 +47,12 @@ export function ContentPanel({
 
   return (
     <div
-      className="fixed inset-0 z-50 flex flex-col bg-[var(--background)]"
+      className="fixed inset-0 z-50 flex flex-col bg-[var(--page)]"
       role="dialog"
       aria-modal="true"
       aria-label={titles[panel]}
     >
-      <div className="flex shrink-0 items-center justify-between border-b border-[var(--border)] px-4 py-3.5 sm:px-6">
+      <div className="flex shrink-0 items-center justify-between border-b border-[var(--page-border)] px-4 py-3.5 sm:px-6">
         <p className="font-display text-base font-semibold text-[var(--foreground)] sm:text-lg">
           {titles[panel]}
         </p>

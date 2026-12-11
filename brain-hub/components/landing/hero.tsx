@@ -23,7 +23,7 @@ export function Hero({ onRegister, onOpenQuiz }: HeroProps) {
   return (
     <section
       id="top"
-      className="relative overflow-hidden border-b border-[var(--border)] bg-[var(--background)]"
+      className="relative overflow-hidden border-b border-[var(--page-border)] bg-[var(--page)]"
     >
       <div className="mx-auto grid max-w-6xl gap-12 px-4 pb-14 pt-12 sm:gap-14 sm:px-6 sm:pt-16 lg:grid-cols-[1.05fr_0.95fr] lg:items-center lg:px-8 lg:pb-14 lg:pt-16">
         <div className="max-w-2xl">

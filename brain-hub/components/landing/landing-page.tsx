@@ -76,7 +76,7 @@ export function LandingPage() {
   }
 
   return (
-    <div className="relative flex min-h-full flex-col bg-[var(--background)] text-[var(--foreground)]">
+    <div className="relative flex min-h-full flex-col bg-[var(--page)] text-[var(--foreground)]">
       <PagePreloader />
       <Header
         authenticated={authenticated}

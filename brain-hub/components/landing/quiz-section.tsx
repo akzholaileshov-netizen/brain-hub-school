@@ -210,7 +210,7 @@ export function QuizSection({
   return (
     <section
       id="quiz"
-      className="scroll-mt-24 border-y border-[var(--border)] bg-[var(--muted)] py-20 sm:py-28"
+      className="scroll-mt-24 border-y border-[var(--page-border)] bg-[var(--page)] py-20 sm:py-28"
     >
       <div
         className={`mx-auto px-4 sm:px-6 lg:px-8 ${phase === "uni-results" ? "max-w-6xl" : "max-w-3xl"}`}

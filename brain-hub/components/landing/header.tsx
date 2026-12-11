@@ -73,7 +73,7 @@ export function Header({
 
   return (
     <>
-      <header className="sticky top-0 z-40 border-b border-[var(--border)] bg-[var(--background)]/90 backdrop-blur-md">
+      <header className="sticky top-0 z-40 border-b border-[var(--page-border)] bg-[var(--page)]/90 backdrop-blur-md">
         <div className="mx-auto flex max-w-6xl items-center justify-between gap-4 px-4 py-3.5 sm:px-6 lg:px-8">
           <a
             href="#top"

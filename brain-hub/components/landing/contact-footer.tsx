@@ -30,7 +30,7 @@ export function ContactFooter({ onNavigate }: ContactFooterProps) {
   return (
     <footer
       id="contact"
-      className="bh-wash-teal scroll-mt-24 border-t border-[var(--border)]"
+      className="bh-page scroll-mt-24 border-t border-[var(--page-border)]"
     >
       <div className="mx-auto max-w-6xl px-4 py-16 sm:px-6 sm:py-20 lg:px-8">
         <ScrollReveal>

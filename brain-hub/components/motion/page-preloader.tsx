@@ -49,7 +49,7 @@ export function PagePreloader() {
 
   return (
     <div
-      className="bh-preloader fixed inset-0 z-[80] flex flex-col items-center justify-center gap-4 bg-[var(--background)]"
+      className="bh-preloader fixed inset-0 z-[80] flex flex-col items-center justify-center gap-4 bg-[var(--page)]"
       aria-busy="true"
       aria-live="polite"
     >
