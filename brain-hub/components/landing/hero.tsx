@@ -1,32 +1,28 @@
 "use client";
 
-import { ArrowRight, Sparkles } from "lucide-react";
+import { ArrowRight, Play, Sparkles, Star } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { useI18n } from "@/components/i18n-provider";
-import { HeroTrackCube, HeroVisual } from "@/components/landing/hero-visual";
-import { getTracks } from "@/lib/i18n/localize";
+import { AvatarFace, HeroVisual } from "@/components/landing/hero-visual";
 
 type HeroProps = {
-  onRegister: () => void;
   onOpenQuiz: () => void;
+  onOpenFreeLesson: () => void;
 };
 
-export function Hero({ onRegister, onOpenQuiz }: HeroProps) {
-  const { locale, t } = useI18n();
-  const stats = [
-    { value: "2 400+", label: t("stats.grads") },
-    { value: "68%", label: t("stats.grants") },
-    { value: "7.6", label: t("stats.ielts") },
-    { value: String(getTracks(locale).length), label: t("hero.statTracks") },
-  ];
+const PROOF_FACES = [
+  { tone: "#f2c9a0", hair: "#4a3426", shirt: "#7cc9b4" },
+  { tone: "#e8b48c", hair: "#1f1a17", shirt: "#b7a8e8" },
+  { tone: "#f5d3b5", hair: "#8a5a35", shirt: "#f2c54b" },
+];
+
+export function Hero({ onOpenQuiz, onOpenFreeLesson }: HeroProps) {
+  const { t } = useI18n();
 
   return (
-    <section
-      id="top"
-      className="bh-hero-bg relative overflow-hidden border-b border-[var(--page-border)]"
-    >
-      <div className="mx-auto grid max-w-6xl gap-12 px-4 pb-14 pt-12 sm:gap-14 sm:px-6 sm:pt-16 lg:grid-cols-[1.05fr_0.95fr] lg:items-center lg:px-8 lg:pb-14 lg:pt-16">
-        <div className="max-w-2xl">
+    <section id="top" className="bh-hero-bg relative overflow-hidden">
+      <div className="mx-auto grid max-w-6xl items-center gap-10 px-4 pb-16 pt-10 sm:px-6 sm:pt-14 lg:grid-cols-[1.08fr_1fr] lg:gap-8 lg:px-8 lg:pb-20 lg:pt-16">
+        <div className="max-w-xl">
           <p className="bh-eyebrow">
             <span className="bh-eyebrow-icon" aria-hidden>
               <Sparkles className="h-3.5 w-3.5" />
@@ -34,14 +30,13 @@ export function Hero({ onRegister, onOpenQuiz }: HeroProps) {
             {t("hero.eyebrow")}
           </p>
           <h1
-            className="mt-6 max-w-xl font-display text-[2.25rem] font-extrabold leading-[1.08] tracking-tight text-[var(--foreground)] sm:text-5xl lg:text-[3.5rem]"
+            className="mt-6 font-display text-[2.6rem] font-extrabold leading-[1.04] tracking-[-0.045em] text-[var(--foreground)] sm:text-6xl lg:text-[clamp(3.4rem,4.4vw,4rem)]"
             aria-label={t("hero.title")}
           >
-            <span className="bh-accent-text">{t("hero.titleAccent1")}</span>
-            {t("hero.titleMiddle")}
-            <span className="bh-accent-text">{t("hero.titleAccent2")}</span>
+            <span className="block">{t("hero.titleLine1")}</span>
+            <span className="bh-accent-text block">{t("hero.titleLine2")}</span>
           </h1>
-          <p className="mt-6 max-w-md text-base leading-relaxed text-[var(--foreground-soft)] sm:text-lg">
+          <p className="mt-6 max-w-md text-base leading-relaxed text-[var(--muted-foreground)] sm:text-lg">
             {t("hero.subtitle")}
           </p>
           <div className="mt-9 flex flex-wrap gap-3">
@@ -53,37 +48,32 @@ export function Hero({ onRegister, onOpenQuiz }: HeroProps) {
               size="lg"
               variant="outline"
               type="button"
-              onClick={onRegister}
+              onClick={onOpenFreeLesson}
             >
-              {t("hero.ctaConsult")}
+              {t("hero.ctaFreeLesson")}
+              <Play className="h-4 w-4" aria-hidden />
             </Button>
           </div>
-        </div>
-        <div>
-          <HeroVisual />
-        </div>
-      </div>
-
-      <div className="mx-auto grid max-w-6xl gap-4 px-4 pb-14 sm:px-6 lg:grid-cols-[1fr_20rem] lg:px-8 lg:pb-20">
-        <dl
-          aria-label={t("hero.statsLabel")}
-          className="grid grid-cols-2 gap-4"
-        >
-          {stats.map((stat) => (
-            <div
-              key={stat.label}
-              className="bh-card bh-card-hover flex flex-col justify-center px-5 py-6 sm:px-7 sm:py-8"
-            >
-              <dt className="order-2 mt-1.5 text-xs font-medium text-[var(--muted-foreground)] sm:text-sm">
-                {stat.label}
-              </dt>
-              <dd className="bh-stat-value order-1 text-3xl sm:text-4xl lg:text-5xl">
-                {stat.value}
-              </dd>
+          <div className="mt-9 flex items-center gap-3">
+            <div className="flex -space-x-2.5" aria-hidden>
+              {PROOF_FACES.map((face, i) => (
+                <AvatarFace
+                  key={i}
+                  tone={face.tone}
+                  hair={face.hair}
+                  shirt={face.shirt}
+                  className="h-9 w-9 rounded-full ring-2 ring-[var(--background)]"
+                />
+              ))}
             </div>
-          ))}
-        </dl>
-        <HeroTrackCube className="[&>.bh-cube-scene]:h-full" />
+            <p className="flex items-center gap-1.5 text-sm text-[var(--muted-foreground)]">
+              <Star className="h-4 w-4 fill-[#f5b400] text-[#f5b400]" aria-hidden />
+              <span className="font-semibold text-[var(--foreground)]">7.6</span>
+              {t("hero.proof", { grads: "2 400+" })}
+            </p>
+          </div>
+        </div>
+        <HeroVisual />
       </div>
     </section>
   );

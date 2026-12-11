@@ -1,169 +1,175 @@
 "use client";
 
-import Image from "next/image";
-import { Star } from "lucide-react";
-import {
-  useMemo,
-  useRef,
-  type CSSProperties,
-  type PointerEvent,
-} from "react";
+import { CheckCircle2 } from "lucide-react";
 import { useI18n } from "@/components/i18n-provider";
-import { getTracks } from "@/lib/i18n/localize";
 
 /**
- * Hero photo — Wikimedia Commons (reusable):
- * File:Discussing_Wikipedia_in_a_Library.jpg
- * https://commons.wikimedia.org/wiki/File:Discussing_Wikipedia_in_a_Library.jpg
- * License: CC BY-SA 4.0
- * Local optimized copy: /public/media/hero-study-v2.webp
+ * Hero illustration: soft mint waves, glass tiles with drawn 3D-style icons
+ * and two floating info cards. Everything is inline SVG/CSS (no stock art).
  */
-const HERO_STUDY_PHOTO = "/media/hero-study-v2.webp";
-
-/** Hero art: real study photo with a floating caption card. */
 export function HeroVisual() {
   const { t } = useI18n();
   return (
-    <div className="mx-auto w-full max-w-md lg:mx-0 lg:max-w-lg lg:justify-self-end">
-      {/* —— Real study photograph —— */}
-      <figure className="relative pb-8 pl-3 pr-3 pt-3 sm:pl-6">
-        <span
-          className="bh-hero-blob -right-6 -top-6 h-56 w-56 sm:h-72 sm:w-72"
-          aria-hidden
-        />
-        <span
-          className="bh-hero-blob -bottom-2 -left-2 h-24 w-24 opacity-80"
-          aria-hidden
-        />
-        <div className="bh-hero-frame relative overflow-hidden rounded-[1.75rem] border-4">
-          <div className="relative aspect-[4/3] w-full">
-            <Image
-              src={HERO_STUDY_PHOTO}
-              alt={t("anim.heroVisualAlt")}
-              fill
-              priority
-              sizes="(max-width: 1024px) 100vw, 512px"
-              className="object-cover object-[center_20%]"
-            />
+    <div className="relative mx-auto aspect-[1/0.92] w-full max-w-[560px] select-none">
+      <HeroWaves className="bh-wave-fade absolute -inset-x-[8%] -inset-y-[6%] h-[112%] w-[116%]" />
+
+      <span className="bh-sphere bh-sphere-teal left-[52%] top-[2%] h-[7%] w-[7%]" aria-hidden />
+      <span className="bh-sphere bh-sphere-gold right-[0%] top-[34%] h-[6%] w-[6%]" aria-hidden />
+      <span className="bh-sphere bh-sphere-teal bottom-[30%] left-[44%] h-[3.5%] w-[3.5%]" aria-hidden />
+      <Sparkle className="left-[6%] top-[40%] h-[7%] w-[7%] text-[var(--frame-accent)]" />
+      <Sparkle className="right-[38%] bottom-[2%] h-[6%] w-[6%] text-[var(--frame-accent)]" />
+      <Sparkle className="left-[30%] top-[6%] h-[4%] w-[4%] text-[#e0b84a]" />
+
+      <div className="bh-glass-tile bh-float absolute left-[22%] top-[5%] w-[35%]" style={{ animationDelay: "0s" }}>
+        <CapIcon />
+      </div>
+      <div className="bh-glass-tile bh-float absolute right-[3%] top-[13%] w-[32%]" style={{ animationDelay: "-2s" }}>
+        <BookIcon />
+      </div>
+      <div className="bh-glass-tile bh-float absolute bottom-[8%] right-[3%] w-[34%]" style={{ animationDelay: "-4s" }}>
+        <LaptopIcon />
+      </div>
+
+      <div className="bh-info-card absolute left-[4%] top-[47%] w-[44%] px-[3.5%] py-[3%]">
+        <p className="text-[clamp(0.7rem,2.6vw,0.9rem)] font-semibold text-[var(--foreground)]">
+          {t("hero.cardLessonTitle")}
+        </p>
+        <p className="mt-1 flex items-center gap-1.5 text-[clamp(0.62rem,2.2vw,0.78rem)] text-[var(--muted-foreground)]">
+          <span className="h-1.5 w-1.5 shrink-0 rounded-full bg-[var(--primary)]" aria-hidden />
+          {t("hero.cardLessonMeta")}
+        </p>
+      </div>
+
+      <div className="bh-info-card absolute bottom-[3%] left-[14%] w-[48%] px-[3.5%] py-[3%]">
+        <div className="flex items-center gap-[5%]">
+          <AvatarFace className="h-[clamp(1.6rem,6vw,2.4rem)] w-[clamp(1.6rem,6vw,2.4rem)] shrink-0" tone="#f2c9a0" hair="#4a3426" />
+          <div className="min-w-0 flex-1">
+            <p className="flex justify-between gap-2 text-[clamp(0.64rem,2.3vw,0.82rem)] font-semibold text-[var(--foreground)]">
+              <span className="truncate">{t("hero.cardProgressTitle")}</span>
+              <span>10/10</span>
+            </p>
+            <div className="mt-1.5 h-1.5 overflow-hidden rounded-full bg-[var(--muted)]">
+              <div className="h-full w-full rounded-full bg-[var(--primary)]" />
+            </div>
           </div>
         </div>
-        <figcaption className="bh-float-card absolute bottom-0 left-0 flex max-w-[17rem] items-center gap-3 px-4 py-3 sm:left-0">
-          <span
-            className="flex shrink-0 items-center gap-0.5 text-[var(--success)]"
-            aria-hidden
-          >
-            {Array.from({ length: 5 }, (_, i) => (
-              <Star key={i} className="h-3.5 w-3.5 fill-current" />
-            ))}
-          </span>
-          <span className="text-xs font-semibold leading-snug text-[var(--foreground)] sm:text-sm">
-            {t("anim.heroVisualCaption")}
-          </span>
-        </figcaption>
-      </figure>
+        <p className="mt-[5%] flex items-center gap-1.5 text-[clamp(0.6rem,2.1vw,0.76rem)] text-[var(--muted-foreground)]">
+          <CheckCircle2 className="h-3.5 w-3.5 shrink-0 text-[var(--primary)]" aria-hidden />
+          {t("hero.cardProgressDone")}
+        </p>
+      </div>
     </div>
   );
 }
 
-/** Self-animating CSS 3D cube with the preparation tracks on its faces. */
-export function HeroTrackCube({ className = "" }: { className?: string }) {
-  const { locale, t } = useI18n();
-  const tracks = useMemo(() => getTracks(locale), [locale]);
-  const sceneRef = useRef<HTMLDivElement>(null);
-  const dragging = useRef(false);
-  const last = useRef({ x: 0, y: 0 });
-
-  const faces = useMemo(() => {
-    const names = tracks.map((tr) => tr.name);
-    // Six cube faces — cycle tracks if fewer than 6.
-    return Array.from({ length: 6 }, (_, i) => names[i % names.length] ?? "");
-  }, [tracks]);
-
-  function setTilt(rx: number, ry: number) {
-    const el = sceneRef.current;
-    if (!el) return;
-    el.style.setProperty("--cube-rx", `${rx.toFixed(2)}deg`);
-    el.style.setProperty("--cube-ry", `${ry.toFixed(2)}deg`);
-  }
-
-  function onPointerDown(e: PointerEvent<HTMLDivElement>) {
-    dragging.current = true;
-    sceneRef.current?.classList.add("is-dragging");
-    last.current = { x: e.clientX, y: e.clientY };
-    e.currentTarget.setPointerCapture(e.pointerId);
-  }
-
-  function onPointerMove(e: PointerEvent<HTMLDivElement>) {
-    const el = sceneRef.current;
-    if (!el) return;
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-
-    if (dragging.current) {
-      const dx = e.clientX - last.current.x;
-      const dy = e.clientY - last.current.y;
-      last.current = { x: e.clientX, y: e.clientY };
-      const curX = Number.parseFloat(el.style.getPropertyValue("--cube-rx") || "-18");
-      const curY = Number.parseFloat(el.style.getPropertyValue("--cube-ry") || "28");
-      setTilt(
-        Math.max(-35, Math.min(35, curX - dy * 0.35)),
-        curY + dx * 0.4,
-      );
-      return;
-    }
-
-    // Desktop hover tilt (bonus)
-    const rect = el.getBoundingClientRect();
-    const px = (e.clientX - rect.left) / rect.width - 0.5;
-    const py = (e.clientY - rect.top) / rect.height - 0.5;
-    setTilt(-18 - py * 12, 28 + px * 18);
-  }
-
-  function onPointerUp(e: PointerEvent<HTMLDivElement>) {
-    dragging.current = false;
-    sceneRef.current?.classList.remove("is-dragging");
-    try {
-      e.currentTarget.releasePointerCapture(e.pointerId);
-    } catch {
-      /* ignore */
-    }
-  }
-
-  function onPointerLeave() {
-    if (dragging.current) return;
-    setTilt(-18, 28);
-  }
-
+function HeroWaves({ className }: { className?: string }) {
   return (
-    <div className={className}>
-      {/* —— 3D track cube (auto-rotates; visible without interaction) —— */}
-      <div
-        ref={sceneRef}
-        className="bh-cube-scene bh-card relative mx-auto touch-none select-none bg-[var(--muted)]"
-        style={
-          {
-            "--cube-rx": "-18deg",
-            "--cube-ry": "28deg",
-          } as CSSProperties
-        }
-        onPointerDown={onPointerDown}
-        onPointerMove={onPointerMove}
-        onPointerUp={onPointerUp}
-        onPointerCancel={onPointerUp}
-        onPointerLeave={onPointerLeave}
-        role="img"
-        aria-label={t("anim.heroCubeAlt")}
-      >
-        <div className="bh-cube-stage" aria-hidden>
-          <div className="bh-cube">
-            {faces.map((name, i) => (
-              <div key={i} className={`bh-cube-face bh-cube-face-${i}`}>
-                <span className="bh-cube-face-label">{name}</span>
-              </div>
-            ))}
-          </div>
-        </div>
-        <p className="bh-cube-caption">{t("anim.heroCubeCaption")}</p>
-      </div>
-    </div>
+    <svg viewBox="0 0 560 515" className={className} aria-hidden preserveAspectRatio="none">
+      <defs>
+        <linearGradient id="bh-wave-a" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0" stopColor="var(--frame-accent)" stopOpacity="0.7" />
+          <stop offset="1" stopColor="#bfe3f2" stopOpacity="0.6" />
+        </linearGradient>
+        <linearGradient id="bh-wave-b" x1="1" y1="0" x2="0" y2="1">
+          <stop offset="0" stopColor="#cfeee2" stopOpacity="0.95" />
+          <stop offset="1" stopColor="var(--frame-accent)" stopOpacity="0.35" />
+        </linearGradient>
+      </defs>
+      <path d="M560 70 C 470 40, 380 120, 400 220 C 420 320, 330 360, 240 420 C 180 460, 160 500, 150 515 L 560 515 Z" fill="url(#bh-wave-a)" />
+      <path d="M560 210 C 500 190, 450 250, 470 320 C 490 400, 420 450, 340 515 L 560 515 Z" fill="url(#bh-wave-b)" />
+      <path d="M90 515 C 150 430, 260 400, 300 330 C 340 260, 300 190, 360 120" fill="none" stroke="var(--frame-accent)" strokeOpacity="0.5" strokeWidth="26" strokeLinecap="round" />
+    </svg>
+  );
+}
+
+function Sparkle({ className }: { className?: string }) {
+  return (
+    <svg viewBox="0 0 24 24" className={`absolute ${className ?? ""}`} aria-hidden>
+      <path d="M12 0 C 13 8, 16 11, 24 12 C 16 13, 13 16, 12 24 C 11 16, 8 13, 0 12 C 8 11, 11 8, 12 0 Z" fill="currentColor" />
+    </svg>
+  );
+}
+
+function CapIcon() {
+  return (
+    <svg viewBox="10 12 100 100" className="block w-full" aria-hidden>
+      <defs>
+        <linearGradient id="bh-cap-top" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0" stopColor="#a7e3cf" />
+          <stop offset="1" stopColor="#4fb79c" />
+        </linearGradient>
+        <linearGradient id="bh-cap-base" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stopColor="#7cc9b4" />
+          <stop offset="1" stopColor="#2f8f7b" />
+        </linearGradient>
+      </defs>
+      <path d="M38 62 L38 80 C 38 90, 82 90, 82 80 L82 62 Z" fill="url(#bh-cap-base)" />
+      <path d="M60 34 L104 54 L60 74 L16 54 Z" fill="url(#bh-cap-top)" />
+      <path d="M60 74 L104 54 L104 57 L60 77 L16 57 L16 54 Z" fill="#3a9e86" />
+      <path d="M60 54 L90 64 L90 86" fill="none" stroke="#e0b84a" strokeWidth="2.5" strokeLinecap="round" />
+      <path d="M86 86 h8 l-2 10 h-4 Z" fill="#e0b84a" />
+      <path d="M26 24 l2 5 5 2 -5 2 -2 5 -2 -5 -5 -2 5 -2 Z" fill="#e0b84a" />
+    </svg>
+  );
+}
+
+function BookIcon() {
+  return (
+    <svg viewBox="10 12 100 100" className="block w-full" aria-hidden>
+      <path d="M14 44 L60 52 L106 44 L106 92 L60 100 L14 92 Z" fill="#2f8f7b" />
+      <path d="M18 40 L58 48 L58 94 L18 86 Z" fill="#fbf7ee" />
+      <path d="M62 48 L102 40 L102 86 L62 94 Z" fill="#fffdf8" />
+      <path d="M24 52 L50 57 M24 60 L50 65 M24 68 L44 72" stroke="#9db8b1" strokeWidth="2.5" strokeLinecap="round" />
+      <rect x="26" y="74" width="16" height="8" rx="1.5" fill="#b7a8e8" opacity="0.8" />
+      <path d="M68 56 L94 51 M68 64 L94 59 M68 72 L88 68" stroke="#9db8b1" strokeWidth="2.5" strokeLinecap="round" />
+      <rect x="70" y="22" width="20" height="18" rx="2" fill="#f6e39b" transform="rotate(-8 80 31)" />
+      <path d="M72 88 L100 30 L106 33 L78 91 L71 95 Z" fill="#e0b84a" />
+      <path d="M100 30 L106 33 L108 28 L103 25 Z" fill="#e88f8f" />
+    </svg>
+  );
+}
+
+function LaptopIcon() {
+  return (
+    <svg viewBox="10 12 100 100" className="block w-full" aria-hidden>
+      <defs>
+        <linearGradient id="bh-lap-base" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stopColor="#d9dee6" />
+          <stop offset="1" stopColor="#9aa3b2" />
+        </linearGradient>
+      </defs>
+      <rect x="26" y="24" width="72" height="52" rx="5" fill="#5f6b80" />
+      <rect x="30" y="28" width="64" height="44" rx="3" fill="#1f2a44" />
+      <rect x="36" y="34" width="12" height="32" rx="1.5" fill="#2c3a5c" />
+      <path d="M54 36 h26 M54 42 h18 M58 48 h22 M58 54 h14 M54 60 h24" stroke="#7fd3c0" strokeWidth="2.6" strokeLinecap="round" />
+      <path d="M54 42 h0 M74 42 h8" stroke="#b7a8e8" strokeWidth="2.6" strokeLinecap="round" />
+      <path d="M14 80 L26 76 L98 76 L110 80 L104 90 L20 90 Z" fill="url(#bh-lap-base)" />
+      <rect x="52" y="80" width="20" height="3" rx="1.5" fill="#7d8697" />
+      <rect x="10" y="38" width="12" height="12" rx="2" fill="#b7a8e8" opacity="0.75" transform="rotate(-14 16 44)" />
+    </svg>
+  );
+}
+
+export function AvatarFace({
+  className,
+  tone,
+  hair,
+  shirt = "#7cc9b4",
+}: {
+  className?: string;
+  tone: string;
+  hair: string;
+  shirt?: string;
+}) {
+  return (
+    <svg viewBox="0 0 40 40" className={className} aria-hidden>
+      <circle cx="20" cy="20" r="20" fill="#e6f4ee" />
+      <path d="M8 40 C 8 30, 32 30, 32 40 Z" fill={shirt} />
+      <circle cx="20" cy="18" r="9" fill={tone} />
+      <path d="M11 17 C 11 8, 29 8, 29 17 C 26 13, 16 13, 11 17 Z" fill={hair} />
+      <circle cx="16.5" cy="19" r="1.1" fill="#2b2b2b" />
+      <circle cx="23.5" cy="19" r="1.1" fill="#2b2b2b" />
+      <path d="M17 23 Q 20 25.5, 23 23" stroke="#a0533a" strokeWidth="1.2" fill="none" strokeLinecap="round" />
+    </svg>
   );
 }

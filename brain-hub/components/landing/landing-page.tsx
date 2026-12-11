@@ -8,6 +8,7 @@ import {
   type ContentPanelId,
 } from "@/components/landing/content-panel";
 import { ContactFooter } from "@/components/landing/contact-footer";
+import { FreeLessonDialog } from "@/components/landing/free-lesson-dialog";
 import { Header, type NavTarget } from "@/components/landing/header";
 import { Hero } from "@/components/landing/hero";
 import { InsightsSection } from "@/components/landing/insights-section";
@@ -26,6 +27,7 @@ export function LandingPage() {
   );
   const [authenticated, setAuthenticated] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
+  const [freeLessonOpen, setFreeLessonOpen] = useState(false);
   const [panel, setPanel] = useState<ContentPanelId | null>(null);
 
   useEffect(() => {
@@ -89,9 +91,7 @@ export function LandingPage() {
       <main className="flex-1">
         <Hero
           onOpenQuiz={() => setPanel("quiz")}
-          onRegister={() =>
-            authenticated ? router.push("/dashboard") : openAuth("register")
-          }
+          onOpenFreeLesson={() => setFreeLessonOpen(true)}
         />
         <TrackMarquee />
         <InsightsSection />
@@ -112,6 +112,13 @@ export function LandingPage() {
           }
           openAuth("register");
         }}
+      />
+      <FreeLessonDialog
+        open={freeLessonOpen}
+        onOpenChange={setFreeLessonOpen}
+        onRegister={() =>
+          authenticated ? router.push("/dashboard") : openAuth("register")
+        }
       />
       <AuthModal
         open={authOpen}

@@ -424,6 +424,12 @@ export const LESSON_VIDEOS: Record<string, LessonVideoSource> = {
   ),
 };
 
+/** Landing «Тегін сабақ»: Kazakh-language intro lesson, playable without sign-up. */
+export const FREE_INTRO_LESSON = {
+  subjectSlug: "biologiya",
+  title: "Жасуша құрылымы",
+} as const;
+
 export function lessonVideoKey(subjectSlug: string, title: string): string {
   return `${subjectSlug}::${title}`;
 }

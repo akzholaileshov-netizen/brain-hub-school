@@ -73,8 +73,8 @@ export function Header({
 
   return (
     <>
-      <header className="sticky top-0 z-40 border-b border-[var(--page-border)] bg-[var(--page)]/90 backdrop-blur-md">
-        <div className="mx-auto flex max-w-6xl items-center justify-between gap-4 px-4 py-3.5 sm:px-6 lg:px-8">
+      <header className="sticky top-0 z-40 px-3 pt-3 sm:px-5 sm:pt-4">
+        <div className="bh-header-bar mx-auto flex max-w-6xl items-center justify-between gap-4 py-2.5 pl-4 pr-2.5 sm:pl-6 sm:pr-3">
           <a
             href="#top"
             className="inline-flex items-center gap-2 font-display text-lg font-bold tracking-tight text-[var(--foreground)] transition-opacity hover:opacity-80 sm:text-xl"
@@ -85,13 +85,13 @@ export function Header({
 
           <nav
             aria-label={t("nav.menu")}
-            className="hidden items-center gap-5 xl:flex"
+            className="hidden items-center gap-6 xl:flex"
           >
             {nav.slice(0, 6).map((item) => (
               <button
                 key={item.id}
                 type="button"
-                className="text-[0.8rem] font-semibold uppercase tracking-[0.06em] text-[var(--foreground-soft)] transition-colors hover:text-[var(--primary)]"
+                className="text-sm font-medium text-[var(--foreground-soft)] transition-colors hover:text-[var(--primary-ink)]"
                 onClick={() => handleNav(item.target)}
               >
                 {item.label}
@@ -100,7 +100,7 @@ export function Header({
           </nav>
 
           <div className="flex items-center gap-2">
-            <LanguageToggle className="hidden sm:inline-flex" />
+            <LanguageToggle className="max-[359px]:hidden" />
             <ThemeToggle />
             {authenticated ? (
               <Button asChild size="sm" className="hidden sm:inline-flex">
@@ -108,28 +108,25 @@ export function Header({
               </Button>
             ) : (
               <>
-                <Button
+                <button
                   type="button"
-                  variant="ghost"
-                  size="sm"
-                  className="hidden sm:inline-flex"
+                  className="hidden px-2 text-sm font-semibold text-[var(--foreground)] transition-colors hover:text-[var(--primary-ink)] sm:inline-flex"
                   onClick={onLogin}
                 >
                   {t("nav.login")}
-                </Button>
+                </button>
                 <Button
                   type="button"
-                  size="sm"
-                  className="hidden sm:inline-flex"
+                  className="hidden h-10 px-5 sm:inline-flex"
                   onClick={onRegister}
                 >
-                  {t("nav.register")}
+                  {t("nav.startLearning")}
                 </Button>
               </>
             )}
             <button
               type="button"
-              className="inline-flex h-10 w-10 items-center justify-center rounded-lg border border-[var(--border)] text-[var(--foreground)] hover:bg-[var(--muted)]"
+              className="inline-flex h-10 w-10 items-center justify-center rounded-xl border border-[var(--border)] text-[var(--foreground)] hover:bg-[var(--muted)] xl:hidden"
               aria-label={menuOpen ? t("nav.close") : t("nav.open")}
               aria-expanded={menuOpen}
               onClick={() => setMenuOpen(!menuOpen)}
