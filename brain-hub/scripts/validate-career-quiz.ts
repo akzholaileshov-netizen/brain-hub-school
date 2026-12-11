@@ -11,8 +11,8 @@ function fail(msg: string) {
   errors.push(msg);
 }
 
-if (CAREER_QUESTIONS.length !== 30) {
-  fail(`expected 30 questions, got ${CAREER_QUESTIONS.length}`);
+if (CAREER_QUESTIONS.length !== 10) {
+  fail(`expected 10 questions, got ${CAREER_QUESTIONS.length}`);
 }
 if (PROFESSIONS.length < 25) {
   fail(`expected ≥25 professions, got ${PROFESSIONS.length}`);
@@ -105,6 +105,20 @@ for (const v of vectors) {
     (p) => p.profession.id,
   );
   if (again.join() !== ids.join()) fail(`${v.name}: unstable ranking`);
+  if (v.name.startsWith("prefer-")) {
+    const want = v.name.slice("prefer-".length);
+    if (result.track.id !== want) {
+      fail(`${v.name}: winner ${result.track.id}, expected ${want}`);
+    }
+  }
+}
+
+for (const t of TRACKS) {
+  const measured = CAREER_QUESTIONS.filter((q) =>
+    q.options.some((o) => (o.trackScores[t.id] ?? 0) >= 2),
+  ).length;
+  if (measured < 2) fail(`track ${t.id} measured by only ${measured} questions`);
+  console.log(`track ${t.id}: ${measured} questions`);
 }
 
 console.log("career quiz validation");

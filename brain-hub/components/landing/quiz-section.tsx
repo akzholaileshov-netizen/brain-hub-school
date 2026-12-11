@@ -235,7 +235,8 @@ export function QuizSection({
           {phase === "start" && (
             <div className="motion-safe:animate-rise space-y-5">
               <p className="text-xs font-semibold uppercase tracking-[0.14em] text-[var(--primary)]">
-                30 · {meta.estimatedMinutes}
+                {t("quiz.questionCount", { n: CAREER_QUESTIONS.length })} ·{" "}
+                {meta.estimatedMinutes}
               </p>
               <h3 className="font-display text-xl font-semibold text-[var(--foreground)] sm:text-2xl">
                 {t("quiz.startTitle")}
