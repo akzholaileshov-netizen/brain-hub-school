@@ -1,8 +1,10 @@
 # Brain Hub
 
-Қазақ тіліндегі лендинг + студент кабинеті: IELTS/грант дайындығы, бағыт тесті, тіркелу/кіру, пән модульдері және VIP IELTS.
+Қазақ/орыс тіліндегі лендинг + студент кабинеті: IELTS/грант дайындығы, 10 сұрақтық бағыт тесті, университет ұсыныстары (шекті балл + минималды GPA), тіркелу/кіру, пән модульдері және VIP IELTS.
 
-Стек: Next.js (App Router), TypeScript, Tailwind CSS, **Supabase** (Postgres + Auth), `@supabase/ssr` cookie сессиялары.
+Стек: Next.js 16 (App Router, Turbopack), TypeScript, Tailwind CSS v4, shadcn-стиліндегі UI компоненттері, **Supabase** (Postgres + Auth), `@supabase/ssr` cookie сессиялары.
+
+Дизайн: **Clean Light** — ақ фон, көгілдір акцент (`#0b84d8`), жұмсақ көлеңкелі карточкалар (`bh-card`), қараңғы тақырып қосқышы бар. Токендер: `app/globals.css`. Тіл: ҚАЗ/РУС ауыстырғышы (`lib/i18n/messages.ts`, `lib/i18n/career-ru.ts`).
 
 ## Жергілікті іске қосу
 
@@ -11,11 +13,27 @@ cd brain-hub
 npm install
 cp .env.example .env.local
 # .env.local (gitignore): NEXT_PUBLIC_SUPABASE_URL + NEXT_PUBLIC_SUPABASE_ANON_KEY
+
+# Әзірлеу режимі (hot reload)
+npm run dev -- -H 127.0.0.1 -p 43127
+
+# немесе production сборка
 npm run build
 npm run start -- -p 43127 -H 0.0.0.0
 ```
 
 Ашыңыз: [http://127.0.0.1:43127](http://127.0.0.1:43127)
+
+Env айнымалылары (`.env.example`):
+
+| Айнымалы | Міндетті ме | Мақсаты |
+| --- | --- | --- |
+| `NEXT_PUBLIC_SUPABASE_URL` | иә (auth/кабинет үшін) | Supabase жоба URL-і, мысалы `https://xxxx.supabase.co` |
+| `NEXT_PUBLIC_SUPABASE_ANON_KEY` | иә (auth/кабинет үшін) | Supabase anon / publishable кілті |
+| `SUPABASE_SERVICE_ROLE_KEY` | жоқ | Тек сервер/скрипттер үшін, браузерге ешқашан қоймаңыз |
+| `NEXT_PUBLIC_SITE_URL` | жоқ | Open Graph / абсолютті сілтемелер үшін сайт домені |
+
+Тексерулер: `npx tsc --noEmit`, `npm run lint`, `npm run build`.
 
 Env айнымалылары жоқ болса, қолданба құлап кетпейді — лендингте қазақша баптау хабарламасы шығады.
 
@@ -38,7 +56,7 @@ Env айнымалылары жоқ болса, қолданба құлап ке
 
 ## Не бар
 
-- Лендинг, бағыт тесті, auth modal (Кіру/Тіркелу)
+- Лендинг (Clean Light hero, бағыттар, жетістіктер, пікірлер, бағалар), 10 сұрақтық бағыт тесті, университет ұсыныстары, auth modal (Кіру/Тіркелу)
 - `/dashboard` — ID (`BH-2026-NNNN`), GPA, пән прогресі (сессиясыз → лендинг)
 - `/dashboard/subjects/[slug]` — бейне, үй жұмысы, тест (балл серверде/RPC)
 - `/dashboard/ielts` — модульдер, ментор брондау, mock-тест
@@ -57,16 +75,18 @@ RLS: студент тек өз жолдарын оқиды/жазады; кат
 3. Немесе тікелей `.mp4` URL
 4. Расталмаған тақырыпта `videoUrl: null` қалдырыңыз — UI: «Бұл сабақтың видеосы жақын арада қосылады»
 5. Seed жаңарту: `npx tsx scripts/generate-seed.ts`
-6. SQL миграция жаңарту: `npx tsx scripts/generate-video-migration.ts` → Supabase SQL Editor-де `supabase/migrations/20261017000000_lesson_videos.sql` (немесе `docs` папкасындағы ready-to-paste файл) орындаңыз
+6. SQL миграция жаңарту: `npx tsx scripts/generate-video-migration.ts` → Supabase SQL Editor-де `supabase/migrations/20261017000000_lesson_videos.sql` орындаңыз
 
 Қолданба DB-де әлі `/videos/sample.mp4` тұрса да құламайды — `lib/lesson-videos.ts` fallback қолданылады.
 
 ## Қабілет тесті (лендинг)
 
 1. Дерек көзі: `lib/career-quiz.ts` — 10 сұрақ (алты бағытты ажырататын), мамандық каталогы, салмақтар
-2. Университеттер: `lib/universities.ts` — әлемдік (~30) және Қазақстан (~14) каталогы, GPA/IELTS скоринг
+2. Университеттер: `lib/universities.ts` — 5 аймақ × 5 университет (Қазақстан · СНГ · Америка · Еуропа · Әлем бойынша). Әр университетте: **шекті балл** (`thresholdKind`/`thresholdScore`/`thresholdMax` — ҰБТ/140, ЕГЭ/310, SAT/1600, IB/45; `null` = өз конкурсы), **минималды GPA** (`minGpa`), IELTS талабы, байланысты бағыттар мен мамандықтар, Wikimedia Commons фотосы. Бұл каталог мәндері шамамен — ресми рейтинг емес.
 3. Тексеру: `npx tsx scripts/validate-career-quiz.ts` және `npx tsx scripts/validate-universities.ts`
-4. UI: `components/landing/quiz-section.tsx` (бастау → 10 сұрақ → топ-5 мамандық + бағыт → GPA/IELTS форма → топ-10 әлем + топ-5 ҚР)
+4. UI: `components/landing/quiz-section.tsx` (бастау → 10 сұрақ, «Сұрақ X / 10» прогресі → топ-5 мамандық + бағыт → GPA/IELTS форма → әр аймақтан 5 университет)
+   - Карточка: `components/landing/university-card.tsx` — фото + сәйкестік %, қала, шекті балл / минималды GPA / IELTS белгілері, бағыттар, «Бағыт бойынша мамандықтар», «Толығырақ» және «Сәйкестік графигі»
+   - Толық панель: `components/landing/university-detail-panel.tsx` — мәлімет + графиктер (GPA/IELTS/бағыт сәйкестігі)
 5. «Өткізіп жіберу» әдепкі: GPA 3.50, IELTS жоқ
 6. Тіркелу CTA ұсынылған бағытты auth modal-да алдын ала таңдайды
 
@@ -75,7 +95,7 @@ RLS: студент тек өз жолдарын оқиды/жазады; кат
 1. Дерек көзі: `lib/ielts-mock-data.ts` (сұрақтар ағылшынша, түсіндірмелер қазақша)
 2. Тексеру: `npx tsx scripts/validate-ielts-mock.ts`
 3. Seed: `npx tsx scripts/generate-seed.ts`
-4. Supabase: SQL Editor-де `supabase/migrations/20261017010000_ielts_mock_v2.sql` (немесе ready-to-paste `docs` файлы) орындаңыз
+4. Supabase: SQL Editor-де `supabase/migrations/20261017010000_ielts_mock_v2.sql` орындаңыз
 5. Бағалау серверде (`scoreIeltsMock`) — `correctAnswer` клиентке тек submit-тен кейін review ретінде келеді
 6. Миграциясыз да тест жұмыс істейді; тарихтың толық өрістері үшін SQL қажет
 
