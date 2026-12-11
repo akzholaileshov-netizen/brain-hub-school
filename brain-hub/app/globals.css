@@ -4,38 +4,41 @@
 @custom-variant dark (&:where(.dark, .dark *));
 
 :root {
-  /* Clean Light on a neon-cyan page (#00f5ff); cards and inputs stay white */
-  --page: #00f5ff;
-  --page-border: #00c4cc;
-  --primary-ink: #075a96;
+  /* Fresh Mint: light mint page, deep-teal accent, soft mint CTAs, glassy white cards */
+  --page: #f1f8f4;
+  --page-border: #d6e8df;
+  --primary-ink: #0f7a66;
   --background: #ffffff;
-  --foreground: #0f172a;
+  --foreground: #14191f;
   --card: #ffffff;
-  --muted: #f5f8fc;
-  --muted-foreground: #3f4d63;
-  --foreground-soft: #334155;
-  --border: #e3eaf3;
-  --primary: #0b84d8;
-  --primary-hover: #0a6fb6;
+  --muted: #eef6f2;
+  --muted-foreground: #4b5a63;
+  --foreground-soft: #3a4750;
+  --border: #dde9e3;
+  --primary: #0f766e;
+  --primary-hover: #115e59;
   --primary-foreground: #ffffff;
-  --accent: #0b84d8;
-  --accent-hover: #0a6fb6;
+  --accent: #0f766e;
+  --accent-hover: #115e59;
   --accent-foreground: #ffffff;
+  --cta: #c8eedd;
+  --cta-hover: #b4e6cf;
+  --cta-foreground: #0b4a42;
   --destructive: #dc2626;
   --destructive-foreground: #ffffff;
-  --ring: #0b84d8;
+  --ring: #0f766e;
   --success: #16a34a;
   --warning: #ca8a04;
-  --shadow-soft: 0 1px 2px rgb(15 23 42 / 0.04),
-    0 12px 32px -14px rgb(11 92 160 / 0.22);
-  --shadow-lift: 0 2px 4px rgb(15 23 42 / 0.04),
-    0 24px 48px -20px rgb(11 92 160 / 0.32);
-  --shadow-primary: 0 10px 24px -10px rgb(11 132 216 / 0.55);
+  --shadow-soft: 0 1px 2px rgb(20 25 31 / 0.04),
+    0 14px 34px -16px rgb(15 118 110 / 0.22);
+  --shadow-lift: 0 2px 4px rgb(20 25 31 / 0.04),
+    0 26px 50px -22px rgb(15 118 110 / 0.32);
+  --shadow-primary: 0 10px 24px -12px rgb(15 118 110 / 0.45);
 
-  /* Soft section washes + chip accents (flat, no gradients) */
-  --wash-blue: #eef6fd;
-  --wash-sand: #f7f9fc;
-  --wash-teal: #effaf8;
+  /* Soft mint washes + chip accents */
+  --wash-blue: #e6f4ee;
+  --wash-sand: #f6faf8;
+  --wash-teal: #e8f6f0;
   --chip-1: #dbeafe;
   --chip-1-fg: #1e40af;
   --chip-2: #d1fae5;
@@ -48,7 +51,7 @@
   --chip-5-fg: #9d174d;
   --chip-6: #ccfbf1;
   --chip-6-fg: #0f766e;
-  --frame-accent: #7cc4f2;
+  --frame-accent: #8fd5bd;
 
   --popover: var(--card);
   --popover-foreground: var(--foreground);
@@ -60,10 +63,10 @@
 }
 
 .dark {
-  /* Clean dark: near-black, thin borders, blue accent + muted washes */
+  /* Dark: near-black, thin borders, teal accent */
   --page: #09090b;
   --page-border: #27272a;
-  --primary-ink: #38a9f0;
+  --primary-ink: #2dd4bf;
   --background: #09090b;
   --foreground: #fafafa;
   --card: #09090b;
@@ -71,22 +74,25 @@
   --muted-foreground: #a1a1aa;
   --foreground-soft: #d4d4d8;
   --border: #27272a;
-  --primary: #38a9f0;
-  --primary-hover: #7cc4f2;
-  --primary-foreground: #04111c;
-  --accent: #38a9f0;
-  --accent-hover: #7cc4f2;
-  --accent-foreground: #04111c;
+  --primary: #2dd4bf;
+  --primary-hover: #5eead4;
+  --primary-foreground: #042f2a;
+  --accent: #2dd4bf;
+  --accent-hover: #5eead4;
+  --accent-foreground: #042f2a;
+  --cta: #134e4a;
+  --cta-hover: #115e59;
+  --cta-foreground: #ccfbf1;
   --destructive: #f87171;
   --destructive-foreground: #09090b;
-  --ring: #38a9f0;
+  --ring: #2dd4bf;
   --success: #4ade80;
   --warning: #facc15;
   --shadow-soft: 0 1px 2px rgb(0 0 0 / 0.3);
   --shadow-lift: 0 18px 40px -20px rgb(0 0 0 / 0.6);
   --shadow-primary: none;
 
-  --wash-blue: #0f1a2e;
+  --wash-blue: #0e1f1c;
   --wash-sand: #1c1914;
   --wash-teal: #0f1c1a;
   --chip-1: #1e3a5f;
@@ -101,7 +107,7 @@
   --chip-5-fg: #f9a8d4;
   --chip-6: #134e4a;
   --chip-6-fg: #5eead4;
-  --frame-accent: #1d4ed8;
+  --frame-accent: #0f766e;
 
   --popover: var(--card);
   --popover-foreground: var(--foreground);
@@ -130,8 +136,8 @@
 }
 
 :root {
-  /* One simple sans family; Noto Sans covers Kazakh Cyrillic glyphs */
-  --font-body: var(--font-body-loaded, "Plus Jakarta Sans"), "Noto Sans",
+  /* Inter (Cyrillic incl. Kazakh ә ғ қ ң ө ұ ү һ і); Noto Sans as glyph fallback */
+  --font-body: var(--font-body-loaded, "Inter"), "Noto Sans",
     "Segoe UI", sans-serif;
   --font-display: var(--font-body);
 }
@@ -146,6 +152,7 @@ body {
   font-family: var(--font-body);
 }
 
+@layer base {
 h1,
 h2,
 h3,
@@ -155,7 +162,7 @@ h6,
 .font-display {
   font-family: var(--font-display);
   font-weight: 700;
-  letter-spacing: -0.03em;
+  letter-spacing: -0.035em;
 }
 
 h1 {
@@ -164,6 +171,7 @@ h1 {
 
 h2 {
   font-weight: 700;
+}
 }
 
 .shadow-soft {
@@ -174,7 +182,7 @@ h2 {
 /* —— Clean Light surfaces —— */
 .bh-card {
   border: 1px solid var(--border);
-  border-radius: 1rem;
+  border-radius: 1.25rem;
   background: var(--card);
   box-shadow: var(--shadow-soft);
 }
@@ -197,12 +205,13 @@ h2 {
   align-items: center;
   gap: 0.5rem;
   border-radius: 9999px;
-  border: 1px solid color-mix(in srgb, var(--primary) 22%, transparent);
-  background: var(--wash-blue);
-  padding: 0.35rem 0.85rem;
+  border: 1px solid var(--border);
+  background: var(--card);
+  box-shadow: var(--shadow-soft);
+  padding: 0.4rem 0.9rem;
   font-size: 0.8125rem;
-  font-weight: 600;
-  color: var(--primary);
+  font-weight: 500;
+  color: var(--foreground-soft);
 }
 
 .bh-eyebrow-icon {
@@ -211,10 +220,9 @@ h2 {
   width: 1.5rem;
   align-items: center;
   justify-content: center;
-  margin-left: -0.45rem;
+  margin-left: -0.35rem;
   border-radius: 9999px;
-  background: var(--card);
-  box-shadow: var(--shadow-soft);
+  color: var(--primary);
 }
 
 .bh-accent-text {
@@ -430,6 +438,13 @@ h2 {
 
 .bh-page {
   background: var(--page);
+}
+
+.bh-hero-bg {
+  background:
+    radial-gradient(60% 70% at 85% 20%, color-mix(in srgb, var(--frame-accent) 34%, transparent), transparent 70%),
+    radial-gradient(45% 55% at 70% 90%, color-mix(in srgb, var(--chip-6) 70%, transparent), transparent 70%),
+    var(--page);
 }
 
 .bh-wash-blue {

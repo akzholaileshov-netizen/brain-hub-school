@@ -41,11 +41,11 @@ export default function RootLayout({
           href="https://fonts.gstatic.com"
           crossOrigin="anonymous"
         />
-        {/* Plus Jakarta Sans (UI). Noto Sans: Kazakh Cyrillic glyph fallback
+        {/* Inter (UI, Cyrillic incl. Kazakh). Noto Sans: glyph fallback
             (ә ғ қ ң ө ұ ү һ і). next/font skipped — prior Turbopack instability. */}
         {/* eslint-disable-next-line @next/next/no-page-custom-font */}
         <link
-          href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+          href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans:wght@400;500;600;700&display=swap"
           rel="stylesheet"
         />
       </head>

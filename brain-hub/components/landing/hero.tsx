@@ -1,6 +1,6 @@
 "use client";
 
-import { ArrowRight, GraduationCap } from "lucide-react";
+import { ArrowRight, Sparkles } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { useI18n } from "@/components/i18n-provider";
 import { HeroTrackCube, HeroVisual } from "@/components/landing/hero-visual";
@@ -23,18 +23,18 @@ export function Hero({ onRegister, onOpenQuiz }: HeroProps) {
   return (
     <section
       id="top"
-      className="relative overflow-hidden border-b border-[var(--page-border)] bg-[var(--page)]"
+      className="bh-hero-bg relative overflow-hidden border-b border-[var(--page-border)]"
     >
       <div className="mx-auto grid max-w-6xl gap-12 px-4 pb-14 pt-12 sm:gap-14 sm:px-6 sm:pt-16 lg:grid-cols-[1.05fr_0.95fr] lg:items-center lg:px-8 lg:pb-14 lg:pt-16">
         <div className="max-w-2xl">
           <p className="bh-eyebrow">
             <span className="bh-eyebrow-icon" aria-hidden>
-              <GraduationCap className="h-3.5 w-3.5" />
+              <Sparkles className="h-3.5 w-3.5" />
             </span>
             {t("hero.eyebrow")}
           </p>
           <h1
-            className="mt-6 max-w-xl font-display text-[2.25rem] leading-[1.08] tracking-tight text-[var(--foreground)] sm:text-5xl lg:text-[3.5rem]"
+            className="mt-6 max-w-xl font-display text-[2.25rem] font-extrabold leading-[1.08] tracking-tight text-[var(--foreground)] sm:text-5xl lg:text-[3.5rem]"
             aria-label={t("hero.title")}
           >
             <span className="bh-accent-text">{t("hero.titleAccent1")}</span>
