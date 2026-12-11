@@ -8,16 +8,19 @@ export function FormatSection() {
   const items = [
     {
       icon: BookOpenCheck,
+      tone: "bh-tone-mint",
       title: t("format.item1.title"),
       text: t("format.item1.text"),
     },
     {
       icon: UserRound,
+      tone: "bh-tone-sky",
       title: t("format.item2.title"),
       text: t("format.item2.text"),
     },
     {
       icon: LineChart,
+      tone: "bh-tone-peach",
       title: t("format.item3.title"),
       text: t("format.item3.text"),
     },
@@ -39,10 +42,11 @@ export function FormatSection() {
           {items.map((item, index) => (
             <div
               key={item.title}
-              className="motion-safe:animate-rise"
+              data-format-card
+              className={`bh-format-card ${item.tone} motion-safe:animate-rise`}
               style={{ animationDelay: `${index * 80}ms` }}
             >
-              <div className="mb-4 inline-flex h-10 w-10 items-center justify-center bh-card bg-[var(--muted)] text-[var(--primary)]">
+              <div className="bh-format-chip mb-4 inline-flex h-10 w-10 items-center justify-center">
                 <item.icon className="h-5 w-5" aria-hidden />
               </div>
               <h3 className="font-display text-xl font-semibold text-[var(--foreground)]">

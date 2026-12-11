@@ -498,6 +498,63 @@ h2 {
   animation: float-soft 6s ease-in-out infinite;
 }
 
+.bh-format-card {
+  border: 1px solid var(--tone-border);
+  border-radius: 1.25rem;
+  background: var(--tone-bg);
+  padding: 1.5rem;
+  box-shadow: var(--shadow-soft);
+}
+
+.bh-format-chip {
+  border: 1px solid var(--tone-border);
+  border-radius: 0.875rem;
+  background: var(--tone-chip);
+  color: var(--tone-accent);
+}
+
+.bh-tone-mint {
+  --tone-bg: #e8f7f0;
+  --tone-border: #bfe6d4;
+  --tone-chip: #c8eedd;
+  --tone-accent: #0f766e;
+}
+
+.bh-tone-sky {
+  --tone-bg: #eef0fd;
+  --tone-border: #d3d8f7;
+  --tone-chip: #dde2fb;
+  --tone-accent: #4338ca;
+}
+
+.bh-tone-peach {
+  --tone-bg: #fff3e6;
+  --tone-border: #f6d6b0;
+  --tone-chip: #fde3c2;
+  --tone-accent: #b45309;
+}
+
+.dark .bh-tone-mint {
+  --tone-bg: #0d211d;
+  --tone-border: #1d4a40;
+  --tone-chip: #134e4a;
+  --tone-accent: #5eead4;
+}
+
+.dark .bh-tone-sky {
+  --tone-bg: #16182e;
+  --tone-border: #2f3468;
+  --tone-chip: #262a5a;
+  --tone-accent: #a5b4fc;
+}
+
+.dark .bh-tone-peach {
+  --tone-bg: #241a0f;
+  --tone-border: #5a3a17;
+  --tone-chip: #4a2f12;
+  --tone-accent: #fbbf24;
+}
+
 .bh-wash-blue {
   background: var(--wash-blue);
 }
